@@ -129,7 +129,8 @@
     "options": {
       "systems": [
         "aarch64-darwin",
-        "aarch64-linux"
+        "aarch64-linux",
+        "x86_64-linux"
       ]
     }
   },
@@ -195,6 +196,36 @@
       "priority": 5
     },
     {
+      "attr_path": "fish",
+      "broken": false,
+      "derivation": "/nix/store/m4378syn41mx6wp1jr72j55maivfmyrh-fish-4.9.3.drv",
+      "description": "Smart and user-friendly command line shell",
+      "install_id": "fish",
+      "license": "GPL-2.0-only",
+      "locked_url": "https://github.com/flox/nixpkgs?rev=f9a75f41be3a74eab55d3a7679d34ad6cc0da977",
+      "name": "fish-4.9.3",
+      "pname": "fish",
+      "rev": "f9a75f41be3a74eab55d3a7679d34ad6cc0da977",
+      "rev_count": 1108983,
+      "rev_date": "2026-11-05T10:58:29Z",
+      "scrape_date": "2026-11-08T06:37:45.322939Z",
+      "stabilities": [
+        "unstable"
+      ],
+      "unfree": false,
+      "version": "4.9.3",
+      "outputs_to_install": [
+        "out"
+      ],
+      "outputs": {
+        "doc": "/nix/store/iv9k0mkz18fw51310ji3q44k70ab4bxa-fish-4.9.3-doc",
+        "out": "/nix/store/rdxc7wg0r196bf6cicanfgcdkqhq9m9l-fish-4.9.3"
+      },
+      "system": "x86_64-linux",
+      "group": "shell",
+      "priority": 5
+    },
+    {
       "attr_path": "neovim",
       "broken": false,
       "derivation": "/nix/store/648xxp699b25h37v4fmjpzpv9gn8jiil-neovim-0.12.6.drv",
@@ -249,6 +280,35 @@
         "out": "/nix/store/b58hy199azsskql3rkcrq8x51l4zr99h-neovim-0.12.6"
       },
       "system": "aarch64-linux",
+      "group": "shell",
+      "priority": 5
+    },
+    {
+      "attr_path": "neovim",
+      "broken": false,
+      "derivation": "/nix/store/qbdlcfwx18n83zvkq3il907wdmdb6sgm-neovim-0.12.6.drv",
+      "description": "Vim text editor fork focused on extensibility and agility",
+      "install_id": "neovim",
+      "license": "[ Apache-2.0, Vim ]",
+      "locked_url": "https://github.com/flox/nixpkgs?rev=f9a75f41be3a74eab55d3a7679d34ad6cc0da977",
+      "name": "neovim-0.12.6",
+      "pname": "neovim",
+      "rev": "f9a75f41be3a74eab55d3a7679d34ad6cc0da977",
+      "rev_count": 1108983,
+      "rev_date": "2026-11-05T10:58:29Z",
+      "scrape_date": "2026-11-08T06:37:45.465786Z",
+      "stabilities": [
+        "unstable"
+      ],
+      "unfree": false,
+      "version": "0.12.6",
+      "outputs_to_install": [
+        "out"
+      ],
+      "outputs": {
+        "out": "/nix/store/vbb287yn88s11xjwhn0l8b0ijxxmg225-neovim-0.12.6"
+      },
+      "system": "x86_64-linux",
       "group": "shell",
       "priority": 5
     },
@@ -311,6 +371,35 @@
       "priority": 5
     },
     {
+      "attr_path": "tmuxPlugins.nord",
+      "broken": false,
+      "derivation": "/nix/store/ijl4xxq7hmqaawlwfpcfs5rcznz4nc2b-tmuxplugin-nord-0.3.0-unstable-2023-03-03.drv",
+      "description": "Nord Tmux theme with plugin support",
+      "install_id": "nord",
+      "license": "MIT",
+      "locked_url": "https://github.com/flox/nixpkgs?rev=f9a75f41be3a74eab55d3a7679d34ad6cc0da977",
+      "name": "tmuxplugin-nord-0.3.0-unstable-2023-03-03",
+      "pname": "nord",
+      "rev": "f9a75f41be3a74eab55d3a7679d34ad6cc0da977",
+      "rev_count": 1108983,
+      "rev_date": "2026-11-05T10:58:29Z",
+      "scrape_date": "2026-11-08T06:37:45.675645Z",
+      "stabilities": [
+        "unstable"
+      ],
+      "unfree": false,
+      "version": "2023-03-03",
+      "outputs_to_install": [
+        "out"
+      ],
+      "outputs": {
+        "out": "/nix/store/9nmrr89s1220dpyhiaqddqzi1z0d01w9-tmuxplugin-nord-0.3.0-unstable-2023-03-03"
+      },
+      "system": "x86_64-linux",
+      "group": "shell",
+      "priority": 5
+    },
+    {
       "attr_path": "oh-my-posh",
       "broken": false,
       "derivation": "/nix/store/63k3gkk6kiy9vmva7clrafkn0xgl4zsr-oh-my-posh-30.9.0.drv",
@@ -365,6 +454,35 @@
         "out": "/nix/store/acj9vcwwj73qn6qngl9vw642jvs0sybw-oh-my-posh-30.9.0"
       },
       "system": "aarch64-linux",
+      "group": "shell",
+      "priority": 5
+    },
+    {
+      "attr_path": "oh-my-posh",
+      "broken": false,
+      "derivation": "/nix/store/1956c6a3mzy225j4swp4giilwq4b1kg3-oh-my-posh-30.9.0.drv",
+      "description": "Prompt theme engine for any shell",
+      "install_id": "oh-my-posh",
+      "license": "MIT",
+      "locked_url": "https://github.com/flox/nixpkgs?rev=f9a75f41be3a74eab55d3a7679d34ad6cc0da977",
+      "name": "oh-my-posh-30.9.0",
+      "pname": "oh-my-posh",
+      "rev": "f9a75f41be3a74eab55d3a7679d34ad6cc0da977",
+      "rev_count": 1108983,
+      "rev_date": "2026-11-05T10:58:29Z",
+      "scrape_date": "2026-11-08T06:37:45.481552Z",
+      "stabilities": [
+        "unstable"
+      ],
+      "unfree": false,
+      "version": "30.9.0",
+      "outputs_to_install": [
+        "out"
+      ],
+      "outputs": {
+        "out": "/nix/store/grpcwq7d5svf488a9aymnmy1slkw02df-oh-my-posh-30.9.0"
+      },
+      "system": "x86_64-linux",
       "group": "shell",
       "priority": 5
     },
@@ -427,6 +545,35 @@
       "priority": 5
     },
     {
+      "attr_path": "tmuxPlugins.power-theme",
+      "broken": false,
+      "derivation": "/nix/store/91pvqgsvxvb0gq3f9dg1m8rmpamhmzv9-tmuxplugin-power-1.0-unstable-2024-04-14.drv",
+      "description": "Tmux powerline theme",
+      "install_id": "power-theme",
+      "license": "MIT",
+      "locked_url": "https://github.com/flox/nixpkgs?rev=f9a75f41be3a74eab55d3a7679d34ad6cc0da977",
+      "name": "tmuxplugin-power-1.0-unstable-2024-04-14",
+      "pname": "power-theme",
+      "rev": "f9a75f41be3a74eab55d3a7679d34ad6cc0da977",
+      "rev_count": 1108983,
+      "rev_date": "2026-11-05T10:58:29Z",
+      "scrape_date": "2026-11-08T06:37:45.675668Z",
+      "stabilities": [
+        "unstable"
+      ],
+      "unfree": false,
+      "version": "2024-04-14",
+      "outputs_to_install": [
+        "out"
+      ],
+      "outputs": {
+        "out": "/nix/store/visw3qa107gnzg3ca0hjrcp8hmsl0m63-tmuxplugin-power-1.0-unstable-2024-04-14"
+      },
+      "system": "x86_64-linux",
+      "group": "shell",
+      "priority": 5
+    },
+    {
       "attr_path": "tmuxPlugins.resurrect",
       "broken": false,
       "derivation": "/nix/store/xpq2b5s9asapbz85gzcbjl1bb2qmczkb-tmuxplugin-resurrect-4.0.0-unstable-2022-05-01.drv",
@@ -481,6 +628,35 @@
         "out": "/nix/store/piszh6qbm19wi11b18f5mk57m59vn8yj-tmuxplugin-resurrect-4.0.0-unstable-2022-05-01"
       },
       "system": "aarch64-linux",
+      "group": "shell",
+      "priority": 5
+    },
+    {
+      "attr_path": "tmuxPlugins.resurrect",
+      "broken": false,
+      "derivation": "/nix/store/45rp650px9s609qssjsiw3b6hllldsbs-tmuxplugin-resurrect-4.0.0-unstable-2022-05-01.drv",
+      "description": "Restore tmux environment after system restart",
+      "install_id": "resurrect",
+      "license": "MIT",
+      "locked_url": "https://github.com/flox/nixpkgs?rev=f9a75f41be3a74eab55d3a7679d34ad6cc0da977",
+      "name": "tmuxplugin-resurrect-4.0.0-unstable-2022-05-01",
+      "pname": "resurrect",
+      "rev": "f9a75f41be3a74eab55d3a7679d34ad6cc0da977",
+      "rev_count": 1108983,
+      "rev_date": "2026-11-05T10:58:29Z",
+      "scrape_date": "2026-11-08T06:37:45.675674Z",
+      "stabilities": [
+        "unstable"
+      ],
+      "unfree": false,
+      "version": "2022-05-01",
+      "outputs_to_install": [
+        "out"
+      ],
+      "outputs": {
+        "out": "/nix/store/dmagd1jdih7n7zxxsyh9gwjgcl58ddnq-tmuxplugin-resurrect-4.0.0-unstable-2022-05-01"
+      },
+      "system": "x86_64-linux",
       "group": "shell",
       "priority": 5
     },
@@ -543,6 +719,35 @@
       "priority": 5
     },
     {
+      "attr_path": "rtk",
+      "broken": false,
+      "derivation": "/nix/store/iv9v4cfzfra80c63911fcl2blrq9q1wr-rtk-1.1.0.drv",
+      "description": "CLI proxy that reduces LLM token consumption by 60-90% on common dev commands",
+      "install_id": "rtk",
+      "license": "[ Apache-2.0 ]",
+      "locked_url": "https://github.com/flox/nixpkgs?rev=f9a75f41be3a74eab55d3a7679d34ad6cc0da977",
+      "name": "rtk-1.1.0",
+      "pname": "rtk",
+      "rev": "f9a75f41be3a74eab55d3a7679d34ad6cc0da977",
+      "rev_count": 1108983,
+      "rev_date": "2026-11-05T10:58:29Z",
+      "scrape_date": "2026-11-08T06:37:45.608530Z",
+      "stabilities": [
+        "unstable"
+      ],
+      "unfree": false,
+      "version": "1.1.0",
+      "outputs_to_install": [
+        "out"
+      ],
+      "outputs": {
+        "out": "/nix/store/hzaxwfn55lmbjfcqqr2jk7x26laly32m-rtk-1.1.0"
+      },
+      "system": "x86_64-linux",
+      "group": "shell",
+      "priority": 5
+    },
+    {
       "attr_path": "tmuxPlugins.sensible",
       "broken": false,
       "derivation": "/nix/store/04ci5qf85lmnxhfk0pybhwr2ln2krpxm-tmuxplugin-sensible-3.0.0-unstable-2022-08-14.drv",
@@ -593,6 +798,33 @@
         "out": "/nix/store/5xijqfq3ffbarsgqkwrn8z89dg79m17x-tmuxplugin-sensible-3.0.0-unstable-2022-08-14"
       },
       "system": "aarch64-linux",
+      "group": "shell",
+      "priority": 5
+    },
+    {
+      "attr_path": "tmuxPlugins.sensible",
+      "broken": false,
+      "derivation": "/nix/store/aszqxq6g88wivzh9w089ahwhslicgwr0-tmuxplugin-sensible-3.0.0-unstable-2022-08-14.drv",
+      "install_id": "sensible",
+      "locked_url": "https://github.com/flox/nixpkgs?rev=f9a75f41be3a74eab55d3a7679d34ad6cc0da977",
+      "name": "tmuxplugin-sensible-3.0.0-unstable-2022-08-14",
+      "pname": "sensible",
+      "rev": "f9a75f41be3a74eab55d3a7679d34ad6cc0da977",
+      "rev_count": 1108983,
+      "rev_date": "2026-11-05T10:58:29Z",
+      "scrape_date": "2026-11-08T06:37:45.675684Z",
+      "stabilities": [
+        "unstable"
+      ],
+      "unfree": false,
+      "version": "2022-08-14",
+      "outputs_to_install": [
+        "out"
+      ],
+      "outputs": {
+        "out": "/nix/store/f2h85j27phf2d012xilmimmbc16kc90x-tmuxplugin-sensible-3.0.0-unstable-2022-08-14"
+      },
+      "system": "x86_64-linux",
       "group": "shell",
       "priority": 5
     },
@@ -661,6 +893,38 @@
       "priority": 5
     },
     {
+      "attr_path": "tmux",
+      "broken": false,
+      "derivation": "/nix/store/4dxzyp4li9f32bmddbya01ri27rvmkxq-tmux-3.8.drv",
+      "description": "Terminal multiplexer",
+      "install_id": "tmux",
+      "license": "BSD-3-Clause",
+      "locked_url": "https://github.com/flox/nixpkgs?rev=f9a75f41be3a74eab55d3a7679d34ad6cc0da977",
+      "name": "tmux-3.8",
+      "pname": "tmux",
+      "rev": "f9a75f41be3a74eab55d3a7679d34ad6cc0da977",
+      "rev_count": 1108983,
+      "rev_date": "2026-11-05T10:58:29Z",
+      "scrape_date": "2026-11-08T06:37:45.675544Z",
+      "stabilities": [
+        "unstable"
+      ],
+      "unfree": false,
+      "version": "3.8",
+      "outputs_to_install": [
+        "man",
+        "out",
+        "out"
+      ],
+      "outputs": {
+        "man": "/nix/store/q2qgjw73yd5z494sc4caaagap95jh92y-tmux-3.8-man",
+        "out": "/nix/store/k111lnbq1vw0k4v4cjhi1iwp5lky3ryn-tmux-3.8"
+      },
+      "system": "x86_64-linux",
+      "group": "shell",
+      "priority": 5
+    },
+    {
       "attr_path": "tmuxPlugins.yank",
       "broken": false,
       "derivation": "/nix/store/bf8innr4wczbzmk7cpybcib0zfnbna5n-tmuxplugin-yank-2.3.0-unstable-2023-07-19.drv",
@@ -715,6 +979,33 @@
       "priority": 5
     },
     {
+      "attr_path": "tmuxPlugins.yank",
+      "broken": false,
+      "derivation": "/nix/store/0ylg5fwmqmiblcfws1jsf5i2r2xwxibp-tmuxplugin-yank-2.3.0-unstable-2023-07-19.drv",
+      "install_id": "yank",
+      "locked_url": "https://github.com/flox/nixpkgs?rev=f9a75f41be3a74eab55d3a7679d34ad6cc0da977",
+      "name": "tmuxplugin-yank-2.3.0-unstable-2023-07-19",
+      "pname": "yank",
+      "rev": "f9a75f41be3a74eab55d3a7679d34ad6cc0da977",
+      "rev_count": 1108983,
+      "rev_date": "2026-11-05T10:58:29Z",
+      "scrape_date": "2026-11-08T06:37:45.675786Z",
+      "stabilities": [
+        "unstable"
+      ],
+      "unfree": false,
+      "version": "2023-07-19",
+      "outputs_to_install": [
+        "out"
+      ],
+      "outputs": {
+        "out": "/nix/store/vnc80i11gkmk10cbiasz4ybgkr3s46ib-tmuxplugin-yank-2.3.0-unstable-2023-07-19"
+      },
+      "system": "x86_64-linux",
+      "group": "shell",
+      "priority": 5
+    },
+    {
       "attr_path": "awscli2",
       "broken": false,
       "derivation": "/nix/store/ygl12qhxz4v6h2hn7irfjy3f9p7mgvz3-awscli2-2.36.31.drv",
@@ -734,6 +1025,7 @@
       "unfree": false,
       "version": "2.36.31",
       "outputs_to_install": [
+        "out",
         "out"
       ],
       "outputs": {
@@ -764,6 +1056,7 @@
       "unfree": false,
       "version": "2.36.31",
       "outputs_to_install": [
+        "out",
         "out"
       ],
       "outputs": {
@@ -771,6 +1064,38 @@
         "out": "/nix/store/8wwsv7psjrkw7qshh1xf49jhmlisvmcl-awscli2-2.36.31"
       },
       "system": "aarch64-linux",
+      "group": "toplevel",
+      "priority": 5
+    },
+    {
+      "attr_path": "awscli2",
+      "broken": false,
+      "derivation": "/nix/store/4ljgwfivvpfkycqmv5g20dplxx3lw4ng-awscli2-2.36.31.drv",
+      "description": "Unified tool to manage your AWS services",
+      "install_id": "awscli2",
+      "license": "Apache-2.0",
+      "locked_url": "https://github.com/flox/nixpkgs?rev=f9a75f41be3a74eab55d3a7679d34ad6cc0da977",
+      "name": "awscli2-2.36.31",
+      "pname": "awscli2",
+      "rev": "f9a75f41be3a74eab55d3a7679d34ad6cc0da977",
+      "rev_count": 1108983,
+      "rev_date": "2026-11-05T10:58:29Z",
+      "scrape_date": "2026-11-08T06:37:45.284795Z",
+      "stabilities": [
+        "unstable"
+      ],
+      "unfree": false,
+      "version": "2.36.31",
+      "outputs_to_install": [
+        "out",
+        "out",
+        "out"
+      ],
+      "outputs": {
+        "dist": "/nix/store/30pqri0c205vlgsx7j4dkx2cflmv2wsg-awscli2-2.36.31-dist",
+        "out": "/nix/store/hvnhs0wgyi0nziswx4g6xvfq291axvrz-awscli2-2.36.31"
+      },
+      "system": "x86_64-linux",
       "group": "toplevel",
       "priority": 5
     },
@@ -864,6 +1189,35 @@
       "priority": 5
     },
     {
+      "attr_path": "diffnav",
+      "broken": false,
+      "derivation": "/nix/store/xrbrghninc9msk4jjzxzcmxfzcc2l516-diffnav-0.13.1.drv",
+      "description": "Git diff pager based on delta but with a file tree, à la GitHub",
+      "install_id": "diffnav",
+      "license": "MIT",
+      "locked_url": "https://github.com/flox/nixpkgs?rev=f9a75f41be3a74eab55d3a7679d34ad6cc0da977",
+      "name": "diffnav-0.13.1",
+      "pname": "diffnav",
+      "rev": "f9a75f41be3a74eab55d3a7679d34ad6cc0da977",
+      "rev_count": 1108983,
+      "rev_date": "2026-11-05T10:58:29Z",
+      "scrape_date": "2026-11-08T06:37:45.302380Z",
+      "stabilities": [
+        "unstable"
+      ],
+      "unfree": false,
+      "version": "0.13.1",
+      "outputs_to_install": [
+        "out"
+      ],
+      "outputs": {
+        "out": "/nix/store/ckk56fxncz9x9sqq3hwzkxpnhs82778h-diffnav-0.13.1"
+      },
+      "system": "x86_64-linux",
+      "group": "toplevel",
+      "priority": 5
+    },
+    {
       "attr_path": "ffmpeg",
       "broken": false,
       "derivation": "/nix/store/sxcm2pxvdm2z53mrvm3ziyfi8d1iqxq2-ffmpeg-9.0.2.drv",
@@ -938,6 +1292,43 @@
       "priority": 5
     },
     {
+      "attr_path": "ffmpeg",
+      "broken": false,
+      "derivation": "/nix/store/14rrl34z4iagdysd7gn5mzz1rvknhab2-ffmpeg-9.0.2.drv",
+      "description": "Complete, cross-platform solution to record, convert and stream audio and video",
+      "install_id": "ffmpeg",
+      "license": "[ LGPL-2.1-or-later, GPL-2.0-or-later, LGPL-3.0-or-later, GPL-3.0-or-later ]",
+      "locked_url": "https://github.com/flox/nixpkgs?rev=f9a75f41be3a74eab55d3a7679d34ad6cc0da977",
+      "name": "ffmpeg-9.0.2",
+      "pname": "ffmpeg",
+      "rev": "f9a75f41be3a74eab55d3a7679d34ad6cc0da977",
+      "rev_count": 1108983,
+      "rev_date": "2026-11-05T10:58:29Z",
+      "scrape_date": "2026-11-08T06:37:45.322342Z",
+      "stabilities": [
+        "unstable"
+      ],
+      "unfree": false,
+      "version": "9.0.2",
+      "outputs_to_install": [
+        "bin",
+        "bin",
+        "man"
+      ],
+      "outputs": {
+        "bin": "/nix/store/8280gf6l76z9gqb1hwk3c29ivskspjl2-ffmpeg-9.0.2-bin",
+        "data": "/nix/store/8cy3v55albs0pncpgr98zmbw5vg163y1-ffmpeg-9.0.2-data",
+        "dev": "/nix/store/zk3da6mr6l2nihqra94nn6h26cfb6bfs-ffmpeg-9.0.2-dev",
+        "doc": "/nix/store/07b1f12a8rxkgl3xph893a1g2dnzckqr-ffmpeg-9.0.2-doc",
+        "lib": "/nix/store/16k6l79aqwqsghx2ffybvrk60cmbckma-ffmpeg-9.0.2-lib",
+        "man": "/nix/store/53ksg6i5ip9li5cz5bf60k313fvn8r6h-ffmpeg-9.0.2-man",
+        "out": "/nix/store/dfcr56f8wk2zb9mzkpb18916rcw59ssb-ffmpeg-9.0.2"
+      },
+      "system": "x86_64-linux",
+      "group": "toplevel",
+      "priority": 5
+    },
+    {
       "attr_path": "fzf",
       "broken": false,
       "derivation": "/nix/store/g3xhf7hzpb4n11rbdxchk63cld0ki58c-fzf-0.74.5.drv",
@@ -1002,6 +1393,38 @@
       "priority": 5
     },
     {
+      "attr_path": "fzf",
+      "broken": false,
+      "derivation": "/nix/store/3r1pfc8cszs5rwllwng8rcbgrr3c973v-fzf-0.74.5.drv",
+      "description": "Command-line fuzzy finder written in Go",
+      "install_id": "fzf",
+      "license": "MIT",
+      "locked_url": "https://github.com/flox/nixpkgs?rev=f9a75f41be3a74eab55d3a7679d34ad6cc0da977",
+      "name": "fzf-0.74.5",
+      "pname": "fzf",
+      "rev": "f9a75f41be3a74eab55d3a7679d34ad6cc0da977",
+      "rev_count": 1108983,
+      "rev_date": "2026-11-05T10:58:29Z",
+      "scrape_date": "2026-11-08T06:37:45.326121Z",
+      "stabilities": [
+        "unstable"
+      ],
+      "unfree": false,
+      "version": "0.74.5",
+      "outputs_to_install": [
+        "man",
+        "out",
+        "out"
+      ],
+      "outputs": {
+        "man": "/nix/store/pdcld0cax81ankwn4wci8fvmyp44pj20-fzf-0.74.5-man",
+        "out": "/nix/store/8x6j5jhyfhd4fz5b2nzihx7qf0ggyhja-fzf-0.74.5"
+      },
+      "system": "x86_64-linux",
+      "group": "toplevel",
+      "priority": 5
+    },
+    {
       "attr_path": "gcc",
       "broken": false,
       "derivation": "/nix/store/acwq93k71y367lgmkxl67mhicfqvfrxa-gcc-wrapper-16.2.0.drv",
@@ -1057,6 +1480,7 @@
         "out",
         "out",
         "out",
+        "out",
         "out"
       ],
       "outputs": {
@@ -1065,6 +1489,42 @@
         "out": "/nix/store/6gj4dzcv6gaxh5raqyrq7jmy605qaj3z-gcc-wrapper-16.2.0"
       },
       "system": "aarch64-linux",
+      "group": "toplevel",
+      "priority": 5
+    },
+    {
+      "attr_path": "gcc",
+      "broken": false,
+      "derivation": "/nix/store/hjzzl7y4qy90800c8zk92z9w07l37x2a-gcc-wrapper-16.2.0.drv",
+      "description": "GNU Compiler Collection, version 16.2.0 (wrapper script)",
+      "install_id": "gcc",
+      "license": "GPL-3.0-or-later",
+      "locked_url": "https://github.com/flox/nixpkgs?rev=f9a75f41be3a74eab55d3a7679d34ad6cc0da977",
+      "name": "gcc-wrapper-16.2.0",
+      "pname": "gcc",
+      "rev": "f9a75f41be3a74eab55d3a7679d34ad6cc0da977",
+      "rev_count": 1108983,
+      "rev_date": "2026-11-05T10:58:29Z",
+      "scrape_date": "2026-11-08T06:37:45.326652Z",
+      "stabilities": [
+        "unstable"
+      ],
+      "unfree": false,
+      "version": "16.2.0",
+      "outputs_to_install": [
+        "man",
+        "out",
+        "out",
+        "out",
+        "out",
+        "out"
+      ],
+      "outputs": {
+        "info": "/nix/store/q28p8i2c42j09y0sffi6v5fhg0l4nis8-gcc-wrapper-16.2.0-info",
+        "man": "/nix/store/6j71j4f4knh1kl65y1y0gq8378addngh-gcc-wrapper-16.2.0-man",
+        "out": "/nix/store/r5ri78axx1qggkjq3vawywlzglg70b5w-gcc-wrapper-16.2.0"
+      },
+      "system": "x86_64-linux",
       "group": "toplevel",
       "priority": 5
     },
@@ -1130,6 +1590,37 @@
       "priority": 5
     },
     {
+      "attr_path": "gh",
+      "broken": false,
+      "derivation": "/nix/store/l0j0vwm6mh1bbq6hbp608h5iy467z3ck-gh-2.103.3.drv",
+      "description": "GitHub CLI tool",
+      "install_id": "gh",
+      "license": "MIT",
+      "locked_url": "https://github.com/flox/nixpkgs?rev=f9a75f41be3a74eab55d3a7679d34ad6cc0da977",
+      "name": "gh-2.103.3",
+      "pname": "gh",
+      "rev": "f9a75f41be3a74eab55d3a7679d34ad6cc0da977",
+      "rev_count": 1108983,
+      "rev_date": "2026-11-05T10:58:29Z",
+      "scrape_date": "2026-11-08T06:37:45.328092Z",
+      "stabilities": [
+        "unstable"
+      ],
+      "unfree": false,
+      "version": "2.103.3",
+      "outputs_to_install": [
+        "out",
+        "out"
+      ],
+      "outputs": {
+        "debug": "/nix/store/ix6vh2kp8r6nqi3bgfzbrnj38dc0n6xk-gh-2.103.3-debug",
+        "out": "/nix/store/ri8q81g024g6zkmljbnr6wylw8zs5c92-gh-2.103.3"
+      },
+      "system": "x86_64-linux",
+      "group": "toplevel",
+      "priority": 5
+    },
+    {
       "attr_path": "gh-dash",
       "broken": false,
       "derivation": "/nix/store/kxzx7fkrkzrkaib3hmh4mpbrla4iyjgb-gh-dash-4.26.2.drv",
@@ -1188,6 +1679,35 @@
       "priority": 5
     },
     {
+      "attr_path": "gh-dash",
+      "broken": false,
+      "derivation": "/nix/store/jwb59f502v1qgg9ai2ihwshsg95jp8r7-gh-dash-4.26.2.drv",
+      "description": "Github Cli extension to display a dashboard with pull requests and issues",
+      "install_id": "gh-dash",
+      "license": "MIT",
+      "locked_url": "https://github.com/flox/nixpkgs?rev=f9a75f41be3a74eab55d3a7679d34ad6cc0da977",
+      "name": "gh-dash-4.26.2",
+      "pname": "gh-dash",
+      "rev": "f9a75f41be3a74eab55d3a7679d34ad6cc0da977",
+      "rev_count": 1108983,
+      "rev_date": "2026-11-05T10:58:29Z",
+      "scrape_date": "2026-11-08T06:37:45.328117Z",
+      "stabilities": [
+        "unstable"
+      ],
+      "unfree": false,
+      "version": "4.26.2",
+      "outputs_to_install": [
+        "out"
+      ],
+      "outputs": {
+        "out": "/nix/store/b2l6784wbm1jxyya75hh0rpvhvzg9ra3-gh-dash-4.26.2"
+      },
+      "system": "x86_64-linux",
+      "group": "toplevel",
+      "priority": 5
+    },
+    {
       "attr_path": "git",
       "broken": false,
       "derivation": "/nix/store/67qqszzb9di8igr08n8jdyr3gppfdcqh-git-2.56.0.drv",
@@ -1207,6 +1727,8 @@
       "unfree": false,
       "version": "2.56.0",
       "outputs_to_install": [
+        "out",
+        "out",
         "out",
         "out"
       ],
@@ -1239,6 +1761,8 @@
       "version": "2.56.0",
       "outputs_to_install": [
         "out",
+        "out",
+        "out",
         "out"
       ],
       "outputs": {
@@ -1247,6 +1771,42 @@
         "out": "/nix/store/xqp1x3qm8j8hxqpddwzp9mg73wvrc4xb-git-2.56.0"
       },
       "system": "aarch64-linux",
+      "group": "toplevel",
+      "priority": 5
+    },
+    {
+      "attr_path": "git",
+      "broken": false,
+      "derivation": "/nix/store/lsklxr7k7vs2qja22qr2gp4z2h97hblx-git-2.56.0.drv",
+      "description": "Distributed version control system",
+      "install_id": "git",
+      "license": "GPL-2.0-only",
+      "locked_url": "https://github.com/flox/nixpkgs?rev=f9a75f41be3a74eab55d3a7679d34ad6cc0da977",
+      "name": "git-2.56.0",
+      "pname": "git",
+      "rev": "f9a75f41be3a74eab55d3a7679d34ad6cc0da977",
+      "rev_count": 1108983,
+      "rev_date": "2026-11-05T10:58:29Z",
+      "scrape_date": "2026-11-08T06:37:45.328642Z",
+      "stabilities": [
+        "unstable"
+      ],
+      "unfree": false,
+      "version": "2.56.0",
+      "outputs_to_install": [
+        "out",
+        "out",
+        "out",
+        "out",
+        "out",
+        "out"
+      ],
+      "outputs": {
+        "debug": "/nix/store/ikya2nngp99gs78x3i4fv7fmj4x182ar-git-2.56.0-debug",
+        "doc": "/nix/store/mb5kkl4yar0i9m20f6bglah9l7a28fcs-git-2.56.0-doc",
+        "out": "/nix/store/xgw813vgzl2q0696sq45adpj0xd690jq-git-2.56.0"
+      },
+      "system": "x86_64-linux",
       "group": "toplevel",
       "priority": 5
     },
@@ -1318,6 +1878,41 @@
       "priority": 5
     },
     {
+      "attr_path": "gnumake",
+      "broken": false,
+      "derivation": "/nix/store/ccbm4sfzcp3fvmhjh2anccnirrc91lyi-gnumake-4.4.1.drv",
+      "description": "Tool to control the generation of non-source files from sources",
+      "install_id": "gnumake",
+      "license": "GPL-3.0-or-later",
+      "locked_url": "https://github.com/flox/nixpkgs?rev=f9a75f41be3a74eab55d3a7679d34ad6cc0da977",
+      "name": "gnumake-4.4.1",
+      "pname": "gnumake",
+      "rev": "f9a75f41be3a74eab55d3a7679d34ad6cc0da977",
+      "rev_count": 1108983,
+      "rev_date": "2026-11-05T10:58:29Z",
+      "scrape_date": "2026-11-08T06:37:45.338004Z",
+      "stabilities": [
+        "unstable"
+      ],
+      "unfree": false,
+      "version": "4.4.1",
+      "outputs_to_install": [
+        "man",
+        "out",
+        "out"
+      ],
+      "outputs": {
+        "debug": "/nix/store/k7lz9zpj52al794kkw0d80hwj2v7pn9h-gnumake-4.4.1-debug",
+        "doc": "/nix/store/7c3i6ivjqgc7hz21bchima12lxk8c1s4-gnumake-4.4.1-doc",
+        "info": "/nix/store/9lbfzcvwx1c859fy6k0l9cbkp6fcxd9l-gnumake-4.4.1-info",
+        "man": "/nix/store/ncw4l9vr02fh2prknq5dhmdycb00rdmr-gnumake-4.4.1-man",
+        "out": "/nix/store/vs2sa1msvkjxbb70h47819zq8a9srj21-gnumake-4.4.1"
+      },
+      "system": "x86_64-linux",
+      "group": "toplevel",
+      "priority": 5
+    },
+    {
       "attr_path": "go",
       "broken": false,
       "derivation": "/nix/store/rabbvmmrs2yknqg3qq8ib4bfd6i6qndm-go-1.26.10.drv",
@@ -1372,6 +1967,35 @@
         "out": "/nix/store/k2vfr5rajk1gjpsdzgqdfz1gkadrc7v7-go-1.26.10"
       },
       "system": "aarch64-linux",
+      "group": "toplevel",
+      "priority": 5
+    },
+    {
+      "attr_path": "go",
+      "broken": false,
+      "derivation": "/nix/store/mxqlh07a9kdcabldzlwwrpacvf4qnnzq-go-1.26.10.drv",
+      "description": "Go Programming language",
+      "install_id": "go",
+      "license": "BSD-3-Clause",
+      "locked_url": "https://github.com/flox/nixpkgs?rev=f9a75f41be3a74eab55d3a7679d34ad6cc0da977",
+      "name": "go-1.26.10",
+      "pname": "go",
+      "rev": "f9a75f41be3a74eab55d3a7679d34ad6cc0da977",
+      "rev_count": 1108983,
+      "rev_date": "2026-11-05T10:58:29Z",
+      "scrape_date": "2026-11-08T06:37:45.338158Z",
+      "stabilities": [
+        "unstable"
+      ],
+      "unfree": false,
+      "version": "1.26.10",
+      "outputs_to_install": [
+        "out"
+      ],
+      "outputs": {
+        "out": "/nix/store/fkz7zn1a0yiryf9kri2yh1s12k1sv557-go-1.26.10"
+      },
+      "system": "x86_64-linux",
       "group": "toplevel",
       "priority": 5
     },
@@ -1438,6 +2062,37 @@
       "priority": 5
     },
     {
+      "attr_path": "htop",
+      "broken": false,
+      "derivation": "/nix/store/93351iswqj333hlg76h5gs37xb6lipdr-htop-3.5.3.drv",
+      "description": "Interactive process viewer",
+      "install_id": "htop",
+      "license": "GPL-2.0-only",
+      "locked_url": "https://github.com/flox/nixpkgs?rev=f9a75f41be3a74eab55d3a7679d34ad6cc0da977",
+      "name": "htop-3.5.3",
+      "pname": "htop",
+      "rev": "f9a75f41be3a74eab55d3a7679d34ad6cc0da977",
+      "rev_count": 1108983,
+      "rev_date": "2026-11-05T10:58:29Z",
+      "scrape_date": "2026-11-08T06:37:45.417086Z",
+      "stabilities": [
+        "unstable"
+      ],
+      "unfree": false,
+      "version": "3.5.3",
+      "outputs_to_install": [
+        "man",
+        "out"
+      ],
+      "outputs": {
+        "man": "/nix/store/lk1w63fxq9xih9cm52fikyh7a9wfnbdr-htop-3.5.3-man",
+        "out": "/nix/store/r312130064xkgc9pr3q3lgmqs0bdfa8j-htop-3.5.3"
+      },
+      "system": "x86_64-linux",
+      "group": "toplevel",
+      "priority": 5
+    },
+    {
       "attr_path": "jq",
       "broken": false,
       "derivation": "/nix/store/hg65cbj37jnlxcz42jzsb4wbvh71a824-jq-1.8.2.drv",
@@ -1457,6 +2112,8 @@
       "unfree": false,
       "version": "1.8.2",
       "outputs_to_install": [
+        "bin",
+        "bin",
         "bin",
         "bin",
         "man",
@@ -1496,6 +2153,8 @@
         "bin",
         "bin",
         "bin",
+        "bin",
+        "bin",
         "man",
         "man"
       ],
@@ -1507,6 +2166,46 @@
         "out": "/nix/store/x8g0a13kma26kca8f5a1w6f0n54jyp65-jq-1.8.2"
       },
       "system": "aarch64-linux",
+      "group": "toplevel",
+      "priority": 5
+    },
+    {
+      "attr_path": "jq",
+      "broken": false,
+      "derivation": "/nix/store/2rkll8ncy5ldfv8zivk8ml6sga8zifgv-jq-1.8.2.drv",
+      "description": "Lightweight and flexible command-line JSON processor",
+      "install_id": "jq",
+      "license": "MIT",
+      "locked_url": "https://github.com/flox/nixpkgs?rev=f9a75f41be3a74eab55d3a7679d34ad6cc0da977",
+      "name": "jq-1.8.2",
+      "pname": "jq",
+      "rev": "f9a75f41be3a74eab55d3a7679d34ad6cc0da977",
+      "rev_count": 1108983,
+      "rev_date": "2026-11-05T10:58:29Z",
+      "scrape_date": "2026-11-08T06:37:45.423031Z",
+      "stabilities": [
+        "unstable"
+      ],
+      "unfree": false,
+      "version": "1.8.2",
+      "outputs_to_install": [
+        "bin",
+        "bin",
+        "bin",
+        "bin",
+        "bin",
+        "bin",
+        "man",
+        "man"
+      ],
+      "outputs": {
+        "bin": "/nix/store/9l0j15jg8634hkb6d4c9y95mpxl0nhrd-jq-1.8.2-bin",
+        "dev": "/nix/store/za20v1vwh492da54qj2mi71lf2m7k5ra-jq-1.8.2-dev",
+        "doc": "/nix/store/5hlxy34nbli4axjjkpm7d74x16c3l3h5-jq-1.8.2-doc",
+        "man": "/nix/store/kyc6a29vbm7k4nh84bj17gxaljnic3a9-jq-1.8.2-man",
+        "out": "/nix/store/hcagcif4hcac22rrspzgg8p9g0aqs741-jq-1.8.2"
+      },
+      "system": "x86_64-linux",
       "group": "toplevel",
       "priority": 5
     },
@@ -1569,6 +2268,35 @@
       "priority": 5
     },
     {
+      "attr_path": "lsd",
+      "broken": false,
+      "derivation": "/nix/store/jylzzasrb8x1wgvasx490l839gj686s8-lsd-1.2.0.drv",
+      "description": "Next gen ls command",
+      "install_id": "lsd",
+      "license": "Apache-2.0",
+      "locked_url": "https://github.com/flox/nixpkgs?rev=f9a75f41be3a74eab55d3a7679d34ad6cc0da977",
+      "name": "lsd-1.2.0",
+      "pname": "lsd",
+      "rev": "f9a75f41be3a74eab55d3a7679d34ad6cc0da977",
+      "rev_count": 1108983,
+      "rev_date": "2026-11-05T10:58:29Z",
+      "scrape_date": "2026-11-08T06:37:45.447950Z",
+      "stabilities": [
+        "unstable"
+      ],
+      "unfree": false,
+      "version": "1.2.0",
+      "outputs_to_install": [
+        "out"
+      ],
+      "outputs": {
+        "out": "/nix/store/llgi4m780kx9j0xcrigmingmk8x5ch69-lsd-1.2.0"
+      },
+      "system": "x86_64-linux",
+      "group": "toplevel",
+      "priority": 5
+    },
+    {
       "attr_path": "nodejs",
       "broken": false,
       "derivation": "/nix/store/i2p2vcalxpyikyrihlf83ccvyn73rfg4-nodejs-24.21.0.drv",
@@ -1588,6 +2316,8 @@
       "unfree": false,
       "version": "24.21.0",
       "outputs_to_install": [
+        "out",
+        "out",
         "out",
         "out",
         "out"
@@ -1621,12 +2351,47 @@
       "outputs_to_install": [
         "out",
         "out",
+        "out",
         "out"
       ],
       "outputs": {
         "out": "/nix/store/6vlx51wp6rjcsb1gcx54hfb7ndf3k2h8-nodejs-24.21.0"
       },
       "system": "aarch64-linux",
+      "group": "toplevel",
+      "priority": 5
+    },
+    {
+      "attr_path": "nodejs",
+      "broken": false,
+      "derivation": "/nix/store/a7mzwdph5vkavini0lj77xph53qhgjlf-nodejs-24.21.0.drv",
+      "description": "Event-driven I/O framework for the V8 JavaScript engine",
+      "install_id": "nodejs",
+      "license": "MIT",
+      "locked_url": "https://github.com/flox/nixpkgs?rev=f9a75f41be3a74eab55d3a7679d34ad6cc0da977",
+      "name": "nodejs-24.21.0",
+      "pname": "nodejs",
+      "rev": "f9a75f41be3a74eab55d3a7679d34ad6cc0da977",
+      "rev_count": 1108983,
+      "rev_date": "2026-11-05T10:58:29Z",
+      "scrape_date": "2026-11-08T06:37:45.468725Z",
+      "stabilities": [
+        "unstable"
+      ],
+      "unfree": false,
+      "version": "24.21.0",
+      "outputs_to_install": [
+        "out",
+        "out",
+        "out",
+        "out",
+        "out",
+        "out"
+      ],
+      "outputs": {
+        "out": "/nix/store/j1j9b0w3mhpccdli73ycj5w7nf6fkzqz-nodejs-24.21.0"
+      },
+      "system": "x86_64-linux",
       "group": "toplevel",
       "priority": 5
     },
@@ -1720,6 +2485,36 @@
       "priority": 5
     },
     {
+      "attr_path": "ripgrep",
+      "broken": false,
+      "derivation": "/nix/store/6syp47m4fp8z5wqp1naipsr2rs8mdvcy-ripgrep-15.2.0.drv",
+      "description": "Utility that combines the usability of The Silver Searcher with the raw speed of grep",
+      "install_id": "ripgrep",
+      "license": "[ Unlicense, MIT ]",
+      "locked_url": "https://github.com/flox/nixpkgs?rev=f9a75f41be3a74eab55d3a7679d34ad6cc0da977",
+      "name": "ripgrep-15.2.0",
+      "pname": "ripgrep",
+      "rev": "f9a75f41be3a74eab55d3a7679d34ad6cc0da977",
+      "rev_count": 1108983,
+      "rev_date": "2026-11-05T10:58:29Z",
+      "scrape_date": "2026-11-08T06:37:45.606609Z",
+      "stabilities": [
+        "unstable"
+      ],
+      "unfree": false,
+      "version": "15.2.0",
+      "outputs_to_install": [
+        "out",
+        "out"
+      ],
+      "outputs": {
+        "out": "/nix/store/yn2n603bacr51pigr0d9ldx7bcd51vlh-ripgrep-15.2.0"
+      },
+      "system": "x86_64-linux",
+      "group": "toplevel",
+      "priority": 5
+    },
+    {
       "attr_path": "ssm-session-manager-plugin",
       "broken": false,
       "derivation": "/nix/store/4jv1lg1nj03xl1rfhajd7yhqq8p2d4jf-ssm-session-manager-plugin-1.2.792.0.drv",
@@ -1774,6 +2569,35 @@
         "out": "/nix/store/qrl9gffll1a7qdaklvq2s9icwlfpkikz-ssm-session-manager-plugin-1.2.792.0"
       },
       "system": "aarch64-linux",
+      "group": "toplevel",
+      "priority": 5
+    },
+    {
+      "attr_path": "ssm-session-manager-plugin",
+      "broken": false,
+      "derivation": "/nix/store/1xjkjfkc56vnw6slf2rvaqc5xj6ss2xf-ssm-session-manager-plugin-1.2.792.0.drv",
+      "description": "Amazon SSM Session Manager Plugin",
+      "install_id": "ssm-session-manager-plugin",
+      "license": "Apache-2.0",
+      "locked_url": "https://github.com/flox/nixpkgs?rev=f9a75f41be3a74eab55d3a7679d34ad6cc0da977",
+      "name": "ssm-session-manager-plugin-1.2.792.0",
+      "pname": "ssm-session-manager-plugin",
+      "rev": "f9a75f41be3a74eab55d3a7679d34ad6cc0da977",
+      "rev_count": 1108983,
+      "rev_date": "2026-11-05T10:58:29Z",
+      "scrape_date": "2026-11-08T06:37:45.638910Z",
+      "stabilities": [
+        "unstable"
+      ],
+      "unfree": false,
+      "version": "1.2.792.0",
+      "outputs_to_install": [
+        "out"
+      ],
+      "outputs": {
+        "out": "/nix/store/zgb9w0a676hbcyxs33fpv453l9d8pq81-ssm-session-manager-plugin-1.2.792.0"
+      },
+      "system": "x86_64-linux",
       "group": "toplevel",
       "priority": 5
     },
@@ -1842,6 +2666,38 @@
       "priority": 5
     },
     {
+      "attr_path": "tig",
+      "broken": false,
+      "derivation": "/nix/store/85hkv8qkymqfl2kcipb021ql7pywmqnq-tig-2.6.1.drv",
+      "description": "Text-mode interface for git",
+      "install_id": "tig",
+      "license": "GPL-2.0-or-later",
+      "locked_url": "https://github.com/flox/nixpkgs?rev=f9a75f41be3a74eab55d3a7679d34ad6cc0da977",
+      "name": "tig-2.6.1",
+      "pname": "tig",
+      "rev": "f9a75f41be3a74eab55d3a7679d34ad6cc0da977",
+      "rev_count": 1108983,
+      "rev_date": "2026-11-05T10:58:29Z",
+      "scrape_date": "2026-11-08T06:37:45.674917Z",
+      "stabilities": [
+        "unstable"
+      ],
+      "unfree": false,
+      "version": "2.6.1",
+      "outputs_to_install": [
+        "man",
+        "out"
+      ],
+      "outputs": {
+        "doc": "/nix/store/n74wvn1c536z0skz68aygjcd1xynvbxy-tig-2.6.1-doc",
+        "man": "/nix/store/477xaxgrb0ai68hcaz9lzinfcizxszgr-tig-2.6.1-man",
+        "out": "/nix/store/dibjiawfy3y86a1779ynydrffdsbzbpb-tig-2.6.1"
+      },
+      "system": "x86_64-linux",
+      "group": "toplevel",
+      "priority": 5
+    },
+    {
       "attr_path": "worktrunk",
       "broken": false,
       "derivation": "/nix/store/3di6p6j9hblk2h0p4ks6qlbvvdjfz57d-worktrunk-0.80.0.drv",
@@ -1896,6 +2752,35 @@
         "out": "/nix/store/s0k807vshlilyk9ykba0h7pway7hj44g-worktrunk-0.80.0"
       },
       "system": "aarch64-linux",
+      "group": "toplevel",
+      "priority": 5
+    },
+    {
+      "attr_path": "worktrunk",
+      "broken": false,
+      "derivation": "/nix/store/hsr9k23yak1h9798bqsvvwrqr7v2w0i0-worktrunk-0.80.0.drv",
+      "description": "Git worktree manager for parallel AI agent workflows",
+      "install_id": "worktrunk",
+      "license": "[ MIT, Apache-2.0 ]",
+      "locked_url": "https://github.com/flox/nixpkgs?rev=f9a75f41be3a74eab55d3a7679d34ad6cc0da977",
+      "name": "worktrunk-0.80.0",
+      "pname": "worktrunk",
+      "rev": "f9a75f41be3a74eab55d3a7679d34ad6cc0da977",
+      "rev_count": 1108983,
+      "rev_date": "2026-11-05T10:58:29Z",
+      "scrape_date": "2026-11-08T06:37:45.725413Z",
+      "stabilities": [
+        "unstable"
+      ],
+      "unfree": false,
+      "version": "0.80.0",
+      "outputs_to_install": [
+        "out"
+      ],
+      "outputs": {
+        "out": "/nix/store/l78r28wg9kf7acw219v22g56xak1w5sc-worktrunk-0.80.0"
+      },
+      "system": "x86_64-linux",
       "group": "toplevel",
       "priority": 5
     },
@@ -1958,6 +2843,35 @@
       "priority": 5
     },
     {
+      "attr_path": "zoxide",
+      "broken": false,
+      "derivation": "/nix/store/3b0782p9zk7s9684vk4l61dqjhv4lzny-zoxide-0.10.0.drv",
+      "description": "Fast cd command that learns your habits",
+      "install_id": "zoxide",
+      "license": "MIT",
+      "locked_url": "https://github.com/flox/nixpkgs?rev=f9a75f41be3a74eab55d3a7679d34ad6cc0da977",
+      "name": "zoxide-0.10.0",
+      "pname": "zoxide",
+      "rev": "f9a75f41be3a74eab55d3a7679d34ad6cc0da977",
+      "rev_count": 1108983,
+      "rev_date": "2026-11-05T10:58:29Z",
+      "scrape_date": "2026-11-08T06:37:45.730263Z",
+      "stabilities": [
+        "unstable"
+      ],
+      "unfree": false,
+      "version": "0.10.0",
+      "outputs_to_install": [
+        "out"
+      ],
+      "outputs": {
+        "out": "/nix/store/k9cmazhx6sm2ybxif40ha7m3cq011mlf-zoxide-0.10.0"
+      },
+      "system": "x86_64-linux",
+      "group": "toplevel",
+      "priority": 5
+    },
+    {
       "attr_path": "tuicr",
       "broken": false,
       "derivation": "/nix/store/vhlncimb1imshk9fsq22ylvi45r81v6v-tuicr-0.19.1.drv",
@@ -2016,6 +2930,35 @@
       "priority": 5
     },
     {
+      "attr_path": "tuicr",
+      "broken": false,
+      "derivation": "/nix/store/dfy7srw3ivqssrnp1qdlc48yk68iljkr-tuicr-0.19.1.drv",
+      "description": "Review AI-generated diffs like a GitHub pull request, right from your terminal",
+      "install_id": "tuicr",
+      "license": "MIT",
+      "locked_url": "https://github.com/flox/nixpkgs?rev=643809054d65fdd466a63e3155b8c498cb483c04",
+      "name": "tuicr-0.19.1",
+      "pname": "tuicr",
+      "rev": "643809054d65fdd466a63e3155b8c498cb483c04",
+      "rev_count": 1046609,
+      "rev_date": "2026-08-02T17:49:26Z",
+      "scrape_date": "2026-08-04T06:04:23.036068Z",
+      "stabilities": [
+        "unstable"
+      ],
+      "unfree": false,
+      "version": "0.19.1",
+      "outputs_to_install": [
+        "out"
+      ],
+      "outputs": {
+        "out": "/nix/store/xywv9f2d7b6mhqcxvqihlzsha9pvicb9-tuicr-0.19.1"
+      },
+      "system": "x86_64-linux",
+      "group": "tuicr",
+      "priority": 5
+    },
+    {
       "attr_path": "workmux",
       "broken": false,
       "derivation": "/nix/store/7d6qm9x9bzbc3vfhd4414vbh4n7nip7q-workmux-0.1.276.drv",
@@ -2028,7 +2971,7 @@
       "rev": "8fdc4f3d1c927040a6eeacc0a0db6c6afffc7c04",
       "rev_count": 28641,
       "rev_date": "2026-10-14T08:09:25Z",
-      "scrape_date": "2026-11-09T02:48:26.903913317Z",
+      "scrape_date": "2026-12-02T15:20:08.061945934Z",
       "stabilities": [
         "unstable",
         "staging",
@@ -2059,7 +3002,7 @@
       "rev": "8fdc4f3d1c927040a6eeacc0a0db6c6afffc7c04",
       "rev_count": 28641,
       "rev_date": "2026-10-14T08:09:25Z",
-      "scrape_date": "2026-11-09T02:48:26.903923609Z",
+      "scrape_date": "2026-12-02T15:20:08.061947518Z",
       "stabilities": [
         "unstable",
         "staging",
@@ -2074,6 +3017,37 @@
         "out": "/nix/store/wa1qpq5f1gv20rcaagh1pfzramxilzs6-workmux-0.1.276"
       },
       "system": "aarch64-linux",
+      "group": "workmux",
+      "priority": 5
+    },
+    {
+      "attr_path": "workmux",
+      "broken": false,
+      "derivation": "/nix/store/gq3z4kggvl0pcdsblfa2kczpnklxp15b-workmux-0.1.276.drv",
+      "description": "Git worktrees + tmux windows for zero-friction parallel dev",
+      "install_id": "workmux",
+      "license": "MIT",
+      "locked_url": "https://github.com/flox/floxenvs?rev=8fdc4f3d1c927040a6eeacc0a0db6c6afffc7c04",
+      "name": "workmux-0.1.276",
+      "pname": "workmux",
+      "rev": "8fdc4f3d1c927040a6eeacc0a0db6c6afffc7c04",
+      "rev_count": 28641,
+      "rev_date": "2026-10-14T08:09:25Z",
+      "scrape_date": "2026-12-02T15:20:08.061949143Z",
+      "stabilities": [
+        "unstable",
+        "staging",
+        "stable"
+      ],
+      "unfree": false,
+      "version": "0.1.276",
+      "outputs_to_install": [
+        "out"
+      ],
+      "outputs": {
+        "out": "/nix/store/v0f2d7sh7cwsqd95ci67i3hyg7bwmlwp-workmux-0.1.276"
+      },
+      "system": "x86_64-linux",
       "group": "workmux",
       "priority": 5
     }
