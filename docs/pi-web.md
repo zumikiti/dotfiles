@@ -1,172 +1,191 @@
 # pi-web チートシート
 
-pi coding agent（`/home/akihiro/.local/lib/node_modules/@earendil-works/pi-coding-agent`）の Web UI を、OrbStack の Linux ゲスト（flox-test）で動かしっぱなしにして、Mac のブラウザから監視するためのメモ。2026-08-30 に一から組み立てた経緯を、再開用として残す。
+pi coding agent をブラウザから操作するための第三者製 Web UI、[`@jmfederico/pi-web`](https://github.com/jmfederico/pi-web) の導入・運用手順。Linux 上で systemd ユーザーサービスとして常駐させ、別端末のブラウザから監視する構成を想定する。
 
-## 今なにがどこにあり、どう繋がっているか
+## このドキュメントの方針
+
+**環境固有の値はここに書かない**（ユーザー名・IP・アーキテクチャ・flox の store パス・モデルプロバイダのキー名など）。それらは環境ごとに違う上に、依存パッケージの更新で陳腐化する。代わりに **「何を確認し、どう判断するか」** を書く。実際の値は各環境で `pi-web doctor` と各コマンドの出力を見て都度判断する。
+
+腐りやすい箇所には「最終確認日」を添える。
+
+## 構成
 
 ```
-Mac（ブラウザ）
-   │  http://192.168.139.229:8504   ← OrbStack のプライベート IP（eth0）
+ブラウザ
+   │  http://<host>:<port>          ← config.json の host/port
    ▼
-OrbStack guest "flox-test" (Linux, aarch64)
-   ├─ pi-web.service      → Web UI + API   （8504 ポート、0.0.0.0 で listen）
-   └─ pi-web-sessiond.service → session デーモン（pi を spawn、セッションを維持）
-         └─ 起動: /bin/bash -lc "exec node .../dist/server/sessiond.js"
-                環境変数 OXLM_API_KEY を unit に埋め込んでいる（下記「注意点」参照）
-
-pi-web の本体（コード・bin）:
-  /home/akihiro/.pi/agent/npm/node_modules/@jmfederico/pi-web
-  （`pi install npm:@jmfederico/pi-web` が置いたもの）
-
-pi-coding-agent（systemd サービスの PATH に載らないので、
-  pi-web の隣に symlink を置いている）:
-  /home/akihiro/.local/lib/node_modules/@earendil-works/pi-coding-agent
-  /home/akihiro/.pi/agent/npm/node_modules/@earendil-works/{pi-coding-agent,pi-ai,pi-client,pi-protocol}
-    すべて上の本来の場所への symlink（*.package.json は実ファイル）
-
-systemd ユーザー unit（pi-web が生成、一部は自前編集済み）:
-  ~/.config/systemd/user/pi-web.service
-  ~/.config/systemd/user/pi-web-sessiond.service
-
-設定:
-  ~/.config/pi-web/config.json
-    { "host": "0.0.0.0", "port": 8504, ... }
+pi-web.service           Web UI + API（既定 8504）
+pi-web-sessiond.service  session デーモン（pi を spawn し、セッションを維持）
+   │
+   └─ 既存の pi coding agent（インストール済みのものを使う）
 ```
 
-要するに、**systemd のユーザーサービスが 2 つ常駐して動いている**だけ。
+ブラウザを閉じてもセッションはサーバ側で生き続ける。両サービスは **systemd ユーザーサービス**（`systemctl --user`）なので、`pi-web start/stop/restart/status/logs` の裏側は全部 systemd じゃ。
 
-## コマンド（日常で使う）
+主なファイル:
 
-`pi-web` コマンド自体は PATH に無いので、フルパス付きで叩く。短縮する場合は alias を自分の shell 定義に足すと楽：
+| 種別 | パス |
+|---|---|
+| 設定 | `~/.config/pi-web/config.json` |
+| unit | `~/.config/systemd/user/pi-web{,-sessiond}.service` |
+| 本体（npm 導入時） | `npm prefix -g` 配下、または `--prefix` で指定した先 |
+| 本体（locked 導入時） | `${XDG_DATA_HOME:-~/.local/share}/pi-web/locked/current` |
+
+## インストール
+
+### 前提
+
+- Node.js **22.19.0 以上**と npm
+- pi coding agent がインストール済みで、そのバージョンが pi-web の対応範囲内（`pi-web doctor` が判定する）
+- `node-pty` のビルドのため、無ければ python3 / make / C++ コンパイラ
+
+### 経路 1: locked install（上流の推奨）
 
 ```bash
-alias pi-web='node /home/akihiro/.pi/agent/npm/node_modules/@jmfederico/pi-web/dist/cli.js'
+curl -fsSL https://raw.githubusercontent.com/jmfederico/pi-web/main/install.sh | sh
+# 表示された bin ディレクトリを PATH の先頭に足してから
+pi-web install
 ```
 
-その上での基本操作：
+`install.sh` は npm の公開 tarball を取得し、`npm ci --ignore-scripts` の後に `node-pty` だけ明示的に rebuild する（パッケージ側の lifecycle script を無条件に走らせない作り）。ただし **pipe-to-shell なので中身は一度読む**。
+
+**落とし穴**: この経路はリリースに `dist/locked-runtime` が含まれていることが条件で、npm の最新版がそれより古いと `This PI WEB release does not provide a locked runtime` で落ちる。2026-12-02 時点の npm 最新 `1.202611.7` は locked runtime を持たないため、実際には経路 2 を使うことになった。上流 README もこの場合は経路 2 を案内している。
+
+### 経路 2: npm グローバル（locked 非対応版向け）
 
 ```bash
-pi-web status      # 両サービスが起動しているか（✓ / ✗）
-pi-web logs        # systemd のログ表示
-pi-web doctor      # 状態の総合診断（node の version、PATH、サービス）
-pi-web restart     # 両サービスを再起動
+npm install -g @jmfederico/pi-web --allow-scripts=node-pty
+pi-web install
 ```
 
-ブラウザ: `http://192.0.0.1` の替わりに **`http://<guestのeth0 IP>:8504`**（執筆時 192.168.139.229）を開く。
-
-## 明日以降の起動手順
-
-サービスを既にインストール済みなら、**何もやらずに電源が管理する systemd が勝手に起動してくれる**（`enabled` 済み）。guest を立ち上げるだけで OK。
-
-万一生きてないとき：
+- `--allow-scripts=node-pty` は必須。付け忘れると npm が install script を止め、`node-pty` がビルドされず**ターミナル機能だけが壊れる**（警告は出るがインストール自体は成功する）。
+- グローバル prefix が読み取り専用（Nix store など）の場合は `--prefix` で書き込み可能な場所を指定する。`~/.local` を指定すれば `~/.local/bin/pi-web` に入り、`~/.profile` 既定の PATH にも載る。
 
 ```bash
-systemctl --user restart pi-web-sessiond.service pi-web.service
-pi-web status
+npm prefix -g                       # 読み取り専用か確認
+npm install -g --prefix "$HOME/.local" --allow-scripts=node-pty @jmfederico/pi-web
 ```
 
-`✗ ... activating (auto-restart)` が続く＝起動即クラッシュのループ。このときは `journalctl --user -u pi-web-sessiond.service --no-pager | tail` で実エラーを見る。
-
-## よくある症状と対処
-
-### ブラウザが接続できない（Mac 側で page を開けない）
-- guest の IP が変わっている可能性がある。guest 側で `ip -4 addr | grep eth0` を確認して URL を差し替える
-- サービスが死んでいる → 上の「起動手順」を実施
-- guest 内に curl で `curl -sS http://<IP>:8504/api/pi-web/version` が通るのにブラウザだけダメ → Mac のファイアウォール / VPN を疑う
-
-### OXLM（omlx）のモデルが選べない
-- 原因はほぼ `pi-web-sessiond` のプロセスに `OXLM_API_KEY` が無いこと。unit に
-  `[Service]` セクション内に `Environment="OXLM_API_KEY=..."` を書いている。
-  **unit の `[Install]` セクションの下（ファイル末尾）に足すと systemd が
-  "Unknown key 'Environment' in section [Install], ignoring" と無視する**のが落とし穴。
-- key を轮换（rotate）した場合: 両 unit の `Environment=` を更新 →
-  `systemctl --user daemon-reload && systemctl --user restart pi-web-sessiond.service pi-web.service`
-  → ブラウザを reload
-
-### `Cannot find package '@earendil-works/...'`（起動即クラッシュ）
-- pi-web の dist は `@earendil-works/*` を import するが、それらは
-  `~/.pi/agent/npm/node_modules/@earendil-works/` に無いと解決されない。
- 上の「構成」のブロックに書いた symlink が失われている（`pi install` の再実行で
-  node_modules が作り直される等）なら、作り直す：
+### サービス登録
 
 ```bash
-mkdir -p ~/.pi/agent/npm/node_modules/@earendil-works
-BASE=~/.local/lib/node_modules/@earendil-works/pi-coding-agent
-for p in pi-coding-agent pi-ai pi-client pi-protocol; do
-  ln -sfn "$BASE/node_modules/@earendil-works/$p" \
-           ~/.pi/agent/npm/node_modules/@earendil-works/$p 2>/dev/null \
-  || ln -sfn "$BASE" ~/.pi/agent/npm/node_modules/@earendil-works/$p
-done
-systemctl --user restart pi-web-sessiond.service pi-web.service
+pi-web install --host 0.0.0.0 --port 8504
 ```
 
-### node が見つからない（`node >= 22.19 ... not available to the service shell`）
-- systemd ユーザーサービスは `bash -lc` で起動する。login（shell） なので
-  `~/.profile` を読む。そこに flox の node が通る PATH ブロックを置いている：
+- `--host` を省くと `127.0.0.1`。**別端末から繋ぐなら `0.0.0.0`** を明示する（設定は `~/.config/pi-web/config.json` に書かれ、後から編集しても効く）。
+- サービスの起動シェルはログインシェルから自動判定される（`Service shell:` として表示される）。node / npm / pi がそのシェルから解決できるかは preflight で検査され、駄目ならここで止まる。
+- 既存の pi を検出して使う（`Pi: PI_WEB_PI_PACKAGE_DIR=...` と表示される）。
 
-```
-# >>> pi-web node bridge (managed) >>>   （~/.profile 内）
-if [ -z "$FLOX_ENV" ] && [ ! -t 0 ]; then
-  if [ -d "$HOME/dotfiles/.flox/run/aarch64-linux.dotfiles.dev/bin" ]; then
-    PATH="$HOME/dotfiles/.flox/run/aarch64-linux.dotfiles.dev/bin:$PATH"
-    export PATH
-  fi
-fi
-# <<< pi-web node bridge <<<
-```
-
-- 注意：`$HOME/dotfiles/.flox/run/aarch64-linux.dotfiles.dev/bin` は
-  **floX が作った一時的な store パス**。`flox update` で node のバージョンが変わると
-  このパスは消える／変わるので、そのたびにこのブロックのパスを書き換え →
-  `systemctl --user restart pi-web-*`。一時的な解決だが、堅い代わりに
-  「明日 node がなくなってるかも」は頭に入れておく。
-
-## 知っておくと助かる仕組み（深い説明不要、意味だけ）
-
-- pi-web は「**サービスとして常駐させるための薄い Web サーバ + session デーモン**」で、
-  ブラウザを閉じてもセッションは guest 内で生き続ける。再起動のたび毎回 session を
-  復元させるのが目的。
-- 両サービスは **systemd ユーザ（`systemctl --user`）** で動いている。
-  `pi-web start / stop / restart / status / logs` の背後は全部 systemd。
-- `~/.config/pi-web/config.json` の `"host": "0.0.0.0"` があるから、guest の
-  **どのインターフェースからも**到達できる（OrbStack の bridge や docker
-  ネットワーク含む）。公開の network に吐きたくない場合は `"host"` を特定 IP
-  （例 `"192.168.139.229"`）に変えると安全。
-- 上記の `Environment=...`（OXLM key）は **平文** で unit にある。このファイルが
-  他人に見られる（`~/.config/systemd/user/`）環境なら、`EnvironmentFile=` +
-  `chmod 600 ~/.pi-web.env` の方が清潔。今ここはローカル専用なので平文で運用。
-
-## もし全部やめて売り払いたくなったら（完全削除）
+## 起動と確認
 
 ```bash
-# 1. サービスを停める＆アンインストール
-pi-web uninstall
-# 2. 残骸（symlink と unit、設定）を消す
-rm -rf ~/.pi/agent/npm/node_modules/@earendil-works   # 後述: symlink の dir
-rm -f ~/.config/systemd/user/pi-web*.service
-systemctl --user daemon-reload
-rm -f ~/.config/pi-web/config.json
-# 3. ~/.profile の「pi-web node bridge」ブロックを消す
+pi-web status                     # 両サービスが running か
+pi-web doctor                     # 総合診断（バージョン / ランタイム / PATH / linger / プラグイン）
+curl -sS http://127.0.0.1:8504/api/pi-web/version   # API が応答するか
 ```
 
-なお `~/.pi/agent/npm/node_modules/@earendil-works` は **symlink の置き場** だけ
-なので消して平気（本体の `~/.local/lib/node_modules/...` に影響しない）。
+`/api/pi-web/version` は `components.web` / `components.sessiond` のバージョンと `piVersion` を返す。ここで **installedVersion と runtimeVersion がずれていれば「更新したが再起動していない」** を意味する。
 
-## 設計上の注意点（なぜこの形になったか）
+ブラウザでは `http://<host>:<port>` を開く。別端末から繋がらないときは、サーバ側で `ss -ltn | grep <port>` が `0.0.0.0` で listen しているか、ファイアウォールで塞がれていないかを順に確認する。
 
-- **flox が一切サービスに持ち込めない** → flox の `bin` などは
-  interactive login shell（`-i`）経由で fish に exec しちゃうので、systemd の
-  non-interactive `bash -lc` に node を見せる唯一の安全な入口が
-  `~/.profile` の non-interactive ブランチ。これが土台の PATH bridge。
-- **pi-web は `@earendil-works/*` を devDependency 扱いで import** → npm の
-  `pi install` は node_modules に共有しに来ないので、pi-web が置かれる
-  `~/.pi/agent/npm/node_modules` に symlink で手動提供。これが第 2 の土台。
-- **systemd unit にキーを平書き** → EnvironmentFile が cleaner だが、unit は
-  `pi-web install` のたび再生成される可能性があるので（ここでカスタムが生き延びる
- かは未検証）実用優先で Environment= を採用。再生成で消えるなら再貼付、
-  または `~/.pi-web.env` に切り替えて unit を書くなり。
+## 常駐（ログアウト・再起動をまたぐ）
 
-## 一言
+systemd ユーザーサービスは**既定ではログアウトで止まる**。常駐させるなら linger を有効化する:
 
-日常的には「guest を起動 → ブラウザで `http://192.168.139.229:8504`」のみ。
-それが効かないときだけ、このページの「よくある症状と対処」を開く、で十分なはず。
+```bash
+loginctl show-user "$USER" | grep -i linger   # Linger=no なら未有効
+sudo loginctl enable-linger "$USER"           # sudo が要る（ここは自動化できない）
+```
+
+`pi-web doctor` の末尾に `✗ systemd user lingering disabled` が出ていれば未設定じゃ。linger 無しでも「ログインし直せば上がる」だけなので、常時監視したい場合のみ必要と判断すればよい。
+
+## 日常操作
+
+```bash
+pi-web status      # 稼働確認
+pi-web logs        # systemd のログ
+pi-web restart     # 両サービス再起動（アクティブなセッションとターミナルは切れる）
+pi-web doctor      # 状態の総合診断
+pi-web version --check   # 新バージョンの有無
+pi-web update      # 更新（--yes / --force）
+```
+
+`pi-web` が PATH に無い場合は、導入した場所の絶対パスで叩くか alias を張る。**systemd の unit は `pi-web install` のたびに再生成されうる**ので、unit を手で編集した場合は再実行後に差分を確認すること。
+
+## 診断（症状別・汎用）
+
+### サービスが `activating (auto-restart)` のまま
+
+起動即クラッシュのループじゃ。ログの実エラーを見る:
+
+```bash
+journalctl --user -u pi-web-sessiond.service --no-pager | tail -50
+journalctl --user -u pi-web.service --no-pager | tail -50
+```
+
+### `Cannot find package '@earendil-works/...'` で落ちる
+
+pi-web は `@earendil-works/pi-*` を peerDependency として要求する。**npm 7 以降は peer が自動導入される**ので、通常は手動 symlink が不要じゃった。出る場合は、導入方法（`-g` / `--prefix` / locked）に対して peer が同じ node_modules ツリーに入っているかを確認する。以前必要だった symlink 細工は、この自動導入で不要になっている（最終確認日 2026-12-02、pi-web `1.202611.7`）。
+
+なお peer の顔ぶれは版によって変わる（例: 以前は `pi-client` / `pi-protocol` を要求し、現在は `pi-ai` / `pi-agent-core` / `pi-coding-agent`）。**手順書の symlink 一覧を鵜呑みにせず、`npm view @jmfederico/pi-web peerDependencies` でその時点の正を引く**のが正解じゃ。
+
+### node / pi が見つからない（サービス起動時）
+
+サービスの PATH は**ログインシェルの PATH とは別物**じゃ。まず「サービスシェルから見えるか」を、環境を継承しない形で確認する:
+
+```bash
+env -i HOME="$HOME" PATH=/usr/local/bin:/usr/bin:/bin bash -lc 'command -v node pi'
+```
+
+- 見つかるなら、そのままサービスからも解決できる（ディストリの node が 22.19.0 以上なら bridge は不要）。
+- 見つからないなら、**非対話のログインシェルでも通る PATH ブリッジ**を `~/.profile` に置く。flox のように `interactive` 判定でしか PATH を生やさない環境ではこれが唯一の入口になる。ブリッジのパスは **アーキテクチャや store のハッシュに依存するので、書くときは必ずその環境で実パスを確認**すること（`ls .flox/run/`）。flox の `update` でパスが変わる点も織り込んでおく。
+- ブリッジを置いたら `systemctl --user restart pi-web-sessiond.service pi-web.service`。
+
+### モデルプロバイダのキーが効かない
+
+原因はほぼ「**sessiond のプロセス環境にキーが無い**」じゃ。対話シェルの `export` は systemd には伝播しない。unit の `[Service]` セクションに `Environment=` を置くか、`EnvironmentFile=` を使う。
+
+**落とし穴**: `Environment=` を `[Install]` セクションの下（ファイル末尾）に書くと `Unknown key 'Environment' in section [Install], ignoring` で黙って無視される。必ず `[Service]` の中に置く。
+
+```bash
+systemctl --user daemon-reload && systemctl --user restart pi-web-sessiond.service pi-web.service
+```
+
+キーを平文で unit に書くか `EnvironmentFile=` + `chmod 600` にするかは環境の露出度で判断する（宅内専用なら平文でも実害は小さいが、unit は `pi-web install` で再生成されうるので、消えたくない設定は `EnvironmentFile=` 側に寄せる方が丈夫じゃ）。
+
+### 別端末のブラウザから繋がらない
+
+1. サーバ側で listen しているか: `ss -ltn | grep <port>`（`127.0.0.1` になっていたら `--host 0.0.0.0` で作り直す）
+2. サーバ自身から API が応答するか: `curl -sS http://127.0.0.1:<port>/api/pi-web/version`
+3. ここまで通るのにブラウザだけ駄目なら、クライアント側のファイアウォール / VPN / プロキシを疑う
+
+## セキュリティ上の前提
+
+上流 README の明記:
+
+> PI WEB assumes trusted users, repositories, paths, and plugins. It is not a sandbox or a multi-tenant platform.
+
+つまり **認証機構は無い**。`0.0.0.0` で待ち受ける＝そのネットワーク上の任意の端末が、bash を握ったエージェントを操作できるということじゃ。宅内・信頼できる LAN に限定するか、VPN / SSH トンネル / 認証付きリバースプロキシを前段に置く。インターネットに直接晒してはならぬ。
+
+## 完全削除
+
+```bash
+pi-web uninstall                     # サービス停止 + unit 削除
+rm -f ~/.config/pi-web/config.json   # 設定
+sudo loginctl disable-linger "$USER" # linger を有効化していた場合
+npm uninstall -g @jmfederico/pi-web  # npm 導入した場合（--prefix を付けたなら同じ prefix で）
+rm -rf "${XDG_DATA_HOME:-$HOME/.local/share}/pi-web"  # locked 導入の残骸
+```
+
+`~/.profile` に手で足した PATH ブリッジがあれば、それも消す。
+
+## 更新方針
+
+リリースが速い（2026年11月は週次、`1.202611.0`〜`.7`）。**peerDependency の顔ぶれが版間で変わる**ので、上げたら必ず:
+
+```bash
+pi-web doctor
+pi-web version --check
+```
+
+で整合を確認し、`/api/pi-web/version` の `installedVersion` と `runtimeVersion` が揃っていることまで見る。自動更新は掛けず、上げたときはセッション復元とターミナルを一度触って確認する、と決めておくのが無難じゃ。
