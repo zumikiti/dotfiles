@@ -272,7 +272,7 @@ $end"
 ## Other Environment Options -----------------------------------------
 [options]
 # Systems that environment is compatible with. Explicit on purpose: see
-# docs/adr/0003. (Supported values also include x86_64-darwin, x86_64-linux.)
-systems = ["aarch64-darwin", "aarch64-linux"]
+# docs/adr/0003. (x86_64-darwin is deliberately left out.)
+systems = ["aarch64-darwin", "aarch64-linux", "x86_64-linux"]
 # Uncomment to disable CUDA detection.
 # cuda-detection = false
