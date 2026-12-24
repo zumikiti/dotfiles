@@ -97,8 +97,8 @@ CodeRabbit の指摘への修正は、まだ誰にもレビューされていな
 
 - 手順 5 の修正をコミットし、検証を通したら、`pr-review-loop` を起動する前に push する（`pr-review-loop` は `gh pr diff` / `gh pr view` で差分を取るため、push 済みのコミットしか見えない。未 push の修正はレビューをすり抜ける）。Skill で `pr-review-loop <PR番号>` を起動するとき、この周で足したコミット範囲（`<修正前の headSha>..HEAD`）を重点的に見るよう伝える。`pr-review-loop` が足すコミットの push・PR 本文更新・CI 監視は `pr-review-loop` 自身が行い、手順 6 の再依頼はその最終 head に対して行う
 - `pr-review-loop` の最終レポートと CI 監視の終了を両方待ってから、手順 6 へ進む（「収束」だけでは足りない）
-- 起動時に、本ループから呼ぶため後片付けと完了マーカーを省くよう伝える。例: 「本ループから呼ばれているので、終了時の worktree を閉じる後片付け（close-worktrees）と完了マーカー（`✅ pr-review-loop 完了`）の出力は行わないでください」。worktree はこの後の再依頼・承認確認・マージにも使うので閉じない（閉じるのは手順 9）。`pr-review-loop` は workmux 製の worktree やメイン worktree を自分では閉じない。それでも worktree が閉じていたらブランチは残っているので、手順 1 の 3 に従って worktree を作り直してから続ける（口頭の指示による部分的な緩和）
-- 次のときは手順 6 へ進まず、止めて報告する（「止めて報告する条件」の `pr-review-loop` の項）: (a) `pr-review-loop` が中断した（最終行が `⛔ pr-review-loop 中断 (PR #<N>)`）、(b) 最終レポートに、本 PR で対応すべき 🔴/🟡 の指摘が残っている（`--max-rounds` に達するとレビューのみで修正しない）、(c) 終了後に未 push のコミットが残っている（PR の作者が自分でないと `pr-review-loop` が修正・push しない等）
+- 起動時に、本ループから呼ぶため後片付けと完了マーカーを省くよう伝える。例: 「本ループから呼ばれているので、終了時の worktree を閉じる後片付け（close-worktrees）と完了マーカー（`✅ pr-review-loop 完了`）の出力は行わないでください」。worktree はこの後の再依頼・承認確認・マージにも使うので閉じない（閉じるのは手順 9）。`pr-review-loop` は workmux 製の worktree やメイン worktree を自分では閉じない。それでも worktree が閉じていたらブランチは残っているので、cwd が消えている前提で `cd <メイン worktree> &&` を付けて `git worktree add <パス> <ブランチ>` で作り直し、手順 1 の 3 に従って origin と揃えてから続ける（口頭の指示による部分的な緩和）
+- 次のときは手順 6 へ進まず、止めて報告する（「止めて報告する条件」の `pr-review-loop` の項）: (a) `pr-review-loop` が中断した（最終行が `⛔ pr-review-loop 中断 (PR #<N>)`）、(b) 最終レポートに、本 PR で対応すべき 🔴/🟡 の指摘が残っている（`--max-rounds` に達する、または PR の作者が自分でないと、レビューのみで修正しない）、(c) 終了後に未 push のコミットが残っている（`pr-review-loop` の push 失敗等。`git log --oneline HEAD --not --remotes` で確認でき、最終レポートの「未 push コミット N 件」にも出る）
 - `pr-review-loop` の内部ラウンドは、本ループの修正ループ上限（5 回）に数えない。数えるのは、CodeRabbit の指摘を直した本ループの周だけ
 
 ### 6. 再依頼は 1 回だけ
