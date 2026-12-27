@@ -48,6 +48,7 @@
   "enabledModels": [
     "openrouter/deepseek/deepseek-v4.1-flash-1017",
     "openrouter/tencent/hy4-flash",
+    "openrouter/tencent/hy4.1-flash",
     "openrouter/tencent/hy4",
     "openrouter/qwen/qwen3-coder-next",
     "oxlm/Qwen3.8-27B-4bit",

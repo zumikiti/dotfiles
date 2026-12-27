@@ -35,7 +35,7 @@ allowed-tools:
 | 項目 | Claude Code | pi agent code |
 |---|---|---|
 | 起動 | `/pr-review-loop <PR番号>` | `/skill:pr-review-loop <PR番号>`（引数は後ろに続けたテキスト。`$ARGUMENTS` の置換は無い） |
-| サブエージェント | `Agent` を 1 メッセージに複数並べる | `subagent` の `tasks: [...]` で並列起動（`agent` 名は `~/.pi/agent/agents/` の定義。レビューは `reviewer-pi`、コード寄りは `reviewer-qwen`） |
+| サブエージェント | `Agent` を 1 メッセージに複数並べる | `subagent` の `tasks: [...]` で並列起動（`agent` 名は `~/.pi/agent/agents/` の定義。レビューは `reviewer-pi`（hy4.1 flash）、コード寄りは `reviewer-qwen`） |
 | モデル方針 | `subagent-model-policy` に従い `model` を明示 | `agents-subagent-model-policy` に従い `agent` 名で選ぶ。`subagent` に model 引数は無く、`model:` 未指定の定義は親セッションを継承する。`~/.pi/agent/agents/*.md` が `claude-*` 固定のままだと起動できぬので、その環境で使える provider の定義を選ぶ |
 | CI 監視 | `Monitor`（30 秒間隔・最大 45 分） | `gh pr checks` を `sleep 30` で回す bash ループ（間隔・上限・`bucket` 判定は 6. と同じ。7. の終了見届けも同じループ） |
 | scratchpad | 環境情報の Scratchpad directory | `mktemp -d` で作ったディレクトリ。**最初に 1 回だけ実行し、パスを以降の Bash 呼び出しにベタ書きで使い回す**（変数は呼び出しをまたいで残らない） |
