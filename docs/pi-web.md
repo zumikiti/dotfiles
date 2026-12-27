@@ -181,7 +181,7 @@ npm uninstall @jmfederico/pi-web     # project-scoped 導入した場合（そ�
 rm -rf "${XDG_DATA_HOME:-$HOME/.local/share}/pi-web"  # locked 導入の残骸
 ```
 
-`~/.profile` に手で足した PATH ブリッジがあれば、それも消す。
+`~/.profile` に手で足した PATH ブリッジがあれば、それも消す。project-scoped では `pi-web` が PATH に無いことが多いので、`pi-web uninstall` は `<project dir>/node_modules/.bin/pi-web` で叩く。
 
 ## 更新方針
 
@@ -202,9 +202,11 @@ pi-web version --check
 
 ```bash
 cd <project dir>
-npm install @jmfederico/pi-web@latest
-./node_modules/.bin/pi-web restart   # bin は PATH に載っていないことが多い
+npm install @jmfederico/pi-web@latest     # node-pty の install script は一旦スキップされる
+npm install-scripts approve node-pty      # 未導入なら ENOMATCH／版固定が不要なら --no-allow-scripts-pin
+npm rebuild node-pty                      # 承認後にビルド
+./node_modules/.bin/pi-web restart        # bin は PATH に載っていないことが多い
 ```
 
 - npm 11.19.0 時点（最終確認日 2026-12-27）は project-scoped install で `--allow-scripts=node-pty` がエラー（`EALLOWSCRIPTS`）になる。install script の承認は `package.json` の `allowScripts` に書く。
-- `npm install-scripts approve node-pty` は導入済みパッケージにしか効かず、未導入だと `ENOMATCH` で落ちる。承認は `node-pty@<ver>` の版固定なので、**`node-pty` の版が上がったら**承認し直してから `npm rebuild node-pty` する（承認されない版は警告だけで install が成功し、ターミナル機能だけ壊れる）。版を固定したくない場合は `npm install-scripts approve node-pty --no-allow-scripts-pin` を使う。
+- `npm install-scripts approve node-pty` は導入済みパッケージにしか効かず、未導入だと `ENOMATCH` で落ちる。承認は `node-pty@<ver>` の版固定なので、**`node-pty` の版が上がったら**上記の approve と `npm rebuild node-pty` をやり直す（承認されない版は警告だけで install が成功し、ターミナル機能だけ壊れる）。版を固定したくない場合は `npm install-scripts approve node-pty --no-allow-scripts-pin` を使う。
