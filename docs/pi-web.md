@@ -66,6 +66,21 @@ npm prefix -g                       # 読み取り専用か確認
 npm install -g --prefix "$HOME/.local" --allow-scripts=node-pty @jmfederico/pi-web
 ```
 
+### 経路 3: pi の拡張用 npm ディレクトリに project-scoped で入っている場合
+
+`pi-web doctor` が `installation: local checkout` と出す構成は、`~/.pi/agent/npm`（pi 拡張用の project）の依存として `@jmfederico/pi-web` が入っているケースじゃ。この場合は `pi-web update` ではなく、その project で npm を叩いて更新する（最終確認日 2026-12-27、pi-web `1.202612.6`）。
+
+- **npm 11.19 以降**は project-scoped install で `--allow-scripts=node-pty` がエラー（`EALLOWSCRIPTS`）になる。代わりに一度 `npm install-scripts approve node-pty` で `package.json` の `allowScripts` に追記してから更新する:
+
+```bash
+cd ~/.pi/agent/npm
+npm install-scripts approve node-pty        # "allowScripts": { "node-pty@<ver>": true } が追記される
+npm install @jmfederico/pi-web@latest
+./node_modules/.bin/pi-web restart
+```
+
+- `~/.pi/agent/npm/node_modules/.bin` は PATH に載っていないことが多いので、`pi-web` コマンドは絶対パスかこの bin ディレクトリ経由で叩く。
+
 ### サービス登録
 
 ```bash
@@ -129,6 +144,8 @@ pi-web は `@earendil-works/pi-*` を peerDependency として要求する。**n
 
 なお peer の顔ぶれは版によって変わる（例: 以前は `pi-client` / `pi-protocol` を要求し、現在は `pi-ai` / `pi-agent-core` / `pi-coding-agent`）。**手順書の symlink 一覧を鵜呑みにせず、`npm view @jmfederico/pi-web peerDependencies` でその時点の正を引く**のが正解じゃ。
 
+`1.202612.6` では `@earendil-works/pi-*` の peer が `peerDependenciesMeta` で **optional** になっており（最終確認日 2026-12-27）、project-scoped install で更新すると `node_modules/@earendil-works/` が空になっても正常じゃ。実行時は systemd unit の `PI_WEB_PI_PACKAGE_DIR` がグローバル側の pi を指すので、そちらが使われる。
+
 ### node / pi が見つからない（サービス起動時）
 
 サービスの PATH は**ログインシェルの PATH とは別物**じゃ。まず「サービスシェルから見えるか」を、環境を継承しない形で確認する:
@@ -189,3 +206,6 @@ pi-web version --check
 ```
 
 で整合を確認し、`/api/pi-web/version` の `installedVersion` と `runtimeVersion` が揃っていることまで見る。自動更新は掛けず、上げたときはセッション復元とターミナルを一度触って確認する、と決めておくのが無難じゃ。
+
+- pi 本体を上げたときも **`pi-web restart` が必要**じゃ（最終確認日 2026-12-27）。sessiond は unit の `PI_WEB_PI_PACKAGE_DIR` 経由でグローバルの pi を読むため、pi だけ上げて再起動しないと版が古いままになる（`pi-web doctor` の `Session daemon uses Pi X` が実態を教えてくれる）。
+- 上の経路 3（project-scoped install）の場合は、更新後に `pi-web update` ではなく同じ project で `npm install @jmfederico/pi-web@latest` を使う。
