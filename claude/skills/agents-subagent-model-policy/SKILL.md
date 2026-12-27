@@ -9,6 +9,7 @@ description: opencode と piagentcode のサブエージェント（Agentツー�
 
 - **opencode**: `task` ツールに `model` パラメータは無い。用途に応じて `subagent_type` を選ぶ。実モデルは `opencode/agents/*.md`（配置先 `~/.config/opencode/agents/`）の frontmatter `model:` で固定。トップレベルの `model` / `small_model`（`opencode.json`）はデフォルト・軽量タスクに効く。
 - **pi agent code**: `subagent` ツールに `model` パラメータは無い。実モデルは `~/.pi/agent/agents/*.md` の frontmatter `model:` で決まり、`model:` を省いた定義は親セッションのモデル・thinking level を継承する。つまり「どの agent 定義を選ぶか」でモデルを決める（`model:` が現在の provider で使えるか確認する）。
+- **pi の agent 定義の例**: `reviewer-pi` は openrouter の DeepSeek、`reviewer` / `planner` / `scout` / `worker` は `claude-*` 固定。認証の無い provider を指す定義は起動に失敗するので、その環境で使える定義を選ぶ。
 
 > このスキルは opencode / piagentcode 向け。Claude Code 専用の `subagent-model-policy` とは別物（AGENTS.md の「Claude-Only Skillsはロード禁止」条項に従う）。表の構成を変える場合は両スキルを横並びで更新すること。
 

@@ -69,7 +69,7 @@ perl -0pe 's{(```.*?```|`[^`\n]*`)}{ (my $c=$1) =~ s/<(\/?)details/<$1_details/g
 ## 環境差（Claude Code / pi agent code）
 
 - 起動: Claude Code は `/shorten`、pi agent code は `/skill:shorten`
-- scratchpad: Claude Code は環境情報に示される Scratchpad directory、pi agent code などそれ以外では `mktemp -d` で作ったディレクトリを使う（`<名前>-before-$(date +%Y%m%d-%H%M%S)` の命名は共通）
+- scratchpad: Claude Code は環境情報に示される Scratchpad directory、pi agent code などそれ以外では `mktemp -d` で作ったディレクトリを使う（**最初に 1 回だけ実行し、パスを以降の Bash 呼び出しにベタ書きで使い回す**。変数は呼び出しをまたいで残らず、都度作り直すと空の before で検品が素通りする）。`<名前>-before-$(date +%Y%m%d-%H%M%S)` の命名は共通
 
 ## ユーザーから直接呼ばれたときの振る舞い
 
@@ -83,4 +83,4 @@ perl -0pe 's{(```.*?```|`[^`\n]*`)}{ (my $c=$1) =~ s/<(\/?)details/<$1_details/g
 
 止まる場合: 直しきれない欠落が残るときは、反映せず、案と欠落内容を示して止まる。ユーザーが「案だけ」「下書きだけ」などと言ったときも、反映せず案と検品結果を示して止まる（`pr-shorten` の `--draft-only` と同じ考え方）。
 
-参照元: `pr-shorten` と `create-pr`。節名（「計測コマンド」「既存の文章を書き換えるときの守り」「考え方（限定合理性）」「ユーザーから直接呼ばれたときの振る舞い」）を変えるときは、両方の参照を同時に直す。
+参照元: `pr-shorten` と `create-pr`。節名（「計測コマンド」「既存の文章を書き換えるときの守り」「考え方（限定合理性）」「環境差」「ユーザーから直接呼ばれたときの振る舞い」）を変えるときは、両方の参照を同時に直す。

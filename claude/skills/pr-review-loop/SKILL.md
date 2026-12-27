@@ -37,10 +37,11 @@ allowed-tools:
 | 起動 | `/pr-review-loop <PR番号>` | `/skill:pr-review-loop <PR番号>`（引数は後ろに続けたテキスト。`$ARGUMENTS` の置換は無い） |
 | サブエージェント | `Agent` を 1 メッセージに複数並べる | `subagent` の `tasks: [...]` で並列起動（`agent` 名は `~/.pi/agent/agents/` の定義。レビューは `reviewer` 系） |
 | モデル方針 | `subagent-model-policy` に従い `model` を明示 | `agents-subagent-model-policy` に従い `agent` 名で選ぶ。`subagent` に model 引数は無く、`model:` 未指定の定義は親セッションを継承する。`~/.pi/agent/agents/*.md` が `claude-*` 固定のままだと起動できぬので、その環境で使える provider の定義を選ぶ |
-| CI 監視 | `Monitor`（30 秒間隔・最大 45 分） | `gh pr checks` を `sleep 30` で回す bash ループ（間隔・上限・`bucket` 判定は 6. と同じ） |
+| CI 監視 | `Monitor`（30 秒間隔・最大 45 分） | `gh pr checks` を `sleep 30` で回す bash ループ（間隔・上限・`bucket` 判定は 6. と同じ。7. の終了見届けも同じループ） |
 | scratchpad | 環境情報の Scratchpad directory | `mktemp -d` で作ったディレクトリ。**最初に 1 回だけ実行し、パスを以降の Bash 呼び出しにベタ書きで使い回す**（変数は呼び出しをまたいで残らない） |
 | ユーザーへの確認 | `AskUserQuestion` | 相当するツールは無い。通常のメッセージで尋ねて止まる |
 | 基本ツール名 | `Read` / `Edit` / `Write` / `Glob` / `Grep` | `read` / `edit` / `write` / `find` / `grep` |
+| スキルの参照 | `Skill` ツール | 相当するツールは無い。`/skill:<name>` か `~/.claude/skills/<name>/SKILL.md` を読む |
 | 後片付け | `close-worktrees` スキル | 同スキルは pi の読み込み対象外なので、`~/.claude/skills/close-worktrees/SKILL.md` を直接読むか `close.sh` を絶対パスで実行する。完了マーカーと `tmux capture-pane` による起動側検知は task-to-pr-loop（Claude Code）専用 |
 
 ## 前提
@@ -64,7 +65,7 @@ allowed-tools:
    - アプリコード中心: コード品質+過剰設計 / セキュリティ / メンテナンス性+型安全性
    - インフラ・CI 中心（workflow, task definition, Dockerfile 等）: **デプロイ運用の整合性・障害リスク** / セキュリティ / コード品質+重複
    - 両方にまたがる差分: インフラ・CI 中心の3本を使い、コード品質+重複の担当にアプリ側の型安全性・メンテナンス性も持たせる（観点は最大4本まで）
-   - 「運用の整合性」観点は、共有リソースの奪い合い・適用順序の依存・「緑なのに壊れる」経路を具体的に洗わせる。この観点は判断を伴うので上位モデルに倒す（Claude Code は opus、pi は設計判断を担う agent を選ぶ）
+   - 「運用の整合性」観点は、共有リソースの奪い合い・適用順序の依存・「緑なのに壊れる」経路を具体的に洗わせる。この観点は判断を伴うので上位モデルに倒す（Claude Code は opus、pi は設計判断を担う agent を選ぶ。`~/.pi/agent/agents/` の `reviewer` / `planner` / `scout` / `worker` は `claude-*` 固定で起動できぬため、その環境で使える定義＝例えば `reviewer-pi` を使う）
 
 ### 1. ラウンド 1: レビュー
 
