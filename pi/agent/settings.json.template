@@ -49,6 +49,7 @@
     "openrouter/deepseek/deepseek-v4.1-flash-1017",
     "openrouter/tencent/hy4-flash",
     "openrouter/tencent/hy4",
+    "openrouter/qwen/qwen3-coder-next",
     "oxlm/Qwen3.8-27B-4bit",
     "oxlm/gemma-4-31b-it-4bit",
     "oxlm/Qwen3-Coder-30B-A3B-Instruct-4bit-dwq-v2"
