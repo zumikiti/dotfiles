@@ -47,6 +47,7 @@
   },
   "enabledModels": [
     "openrouter/deepseek/deepseek-v4.1-flash-1017",
+    "openrouter/deepseek/deepseek-v4.1-flash-1214",
     "openrouter/tencent/hy4-flash",
     "openrouter/tencent/hy4.1-flash",
     "openrouter/tencent/hy4",

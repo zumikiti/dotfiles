@@ -91,3 +91,8 @@ description: |-
 - コミットはユーザーに確認せず自動で行ってよい。ただし、リポジトリの設定（pre-commit hook等）には従うこと
 
 参考: https://saycon.co.jp/archives/neta/コミットの粒度はどのくらいが適切か？%E3%80%80新人エ
+
+## 環境差（Claude Code / pi agent code）
+
+- 起動: Claude Code は `/commit`、pi agent code は `/skill:commit`
+- 起草の委譲: pi ではコミットメッセージの起草を安価な `summarizer-pi`（hy4.1 flash）に委譲してよい。差分の取得・`git add`・コミット実行は親が行う

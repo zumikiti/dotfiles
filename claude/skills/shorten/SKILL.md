@@ -69,6 +69,7 @@ perl -0pe 's{(```.*?```|`[^`\n]*`)}{ (my $c=$1) =~ s/<(\/?)details/<$1_details/g
 ## 環境差（Claude Code / pi agent code）
 
 - 起動: Claude Code は `/shorten`、pi agent code は `/skill:shorten`
+- 起草: pi では短縮案の起草を安価な `summarizer-pi`（hy4.1 flash）のサブエージェントに委譲してよい。検品と反映は親が行う（`pr-shorten` と同じ分担）
 - scratchpad: Claude Code は環境情報に示される Scratchpad directory、pi agent code などそれ以外では `mktemp -d` で作ったディレクトリを使う（**最初に 1 回だけ実行し、パスを以降の Bash 呼び出しにベタ書きで使い回す**。変数は呼び出しをまたいで残らず、都度作り直すと空の before で検品が素通りする）。`<名前>-before-$(date +%Y%m%d-%H%M%S)` の命名は共通
 
 ## ユーザーから直接呼ばれたときの振る舞い
