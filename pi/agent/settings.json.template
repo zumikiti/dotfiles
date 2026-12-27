@@ -10,7 +10,6 @@
   "defaultThinkingLevel": "high",
   "skills": [
     "~/.claude/skills/agents-subagent-model-policy",
-    "~/.claude/skills/code-review",
     "~/.claude/skills/commit",
     "~/.claude/skills/create-pr",
     "~/.claude/skills/grill-with-docs",
