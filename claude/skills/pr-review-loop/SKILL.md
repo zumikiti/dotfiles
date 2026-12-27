@@ -28,6 +28,18 @@ allowed-tools:
 - `$ARGUMENTS` の最初の数値を PR 番号、`--max-rounds N` があれば N をラウンド上限とする。引数が無ければ PR 番号を尋ねる
 - 1 ラウンド = レビュー + 修正。上限ラウンドではレビューのみ行い、修正せず残指摘を最終レポートに出す（レビューされていない修正を push しないため）。CI 失敗の修正はラウンドに数えず、別枠で最大 2 回（レビューを通さず push する割り切り。枠を使い切ったら修正せず原因を報告して終える）
 
+## 環境差（Claude Code / pi agent code）
+
+本文の手順はどちらでも同じ。ツール名と呼び出しだけが違うので、以下で読み替える。
+
+| 項目 | Claude Code | pi agent code |
+|---|---|---|
+| 起動 | `/pr-review-loop <PR番号>` | `/skill:pr-review-loop <PR番号>` |
+| サブエージェント | `Agent` を 1 メッセージに複数並べる | `subagent` の `tasks: [...]` で並列起動 |
+| モデル方針 | `subagent-model-policy` スキル | `agents-subagent-model-policy` スキル（pi の `subagent` に model 引数は無く、`~/.pi/agent/agents/*.md` の `model:` で決まる） |
+| CI 監視 | `Monitor` | `gh pr checks` を `sleep 30` で回す bash ループ |
+| scratchpad | 環境情報の Scratchpad directory | `mktemp -d` で作ったディレクトリ |
+
 ## 前提
 
 - カレントの worktree が対象 PR のブランチであること（`gh pr view <N> --json headRefName` と `git branch --show-current` を照合する。違えば作業を止めてユーザーに知らせる）

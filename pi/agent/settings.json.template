@@ -17,6 +17,8 @@
     "~/.claude/skills/grilling",
     "~/.claude/skills/jj-commit",
     "~/.claude/skills/pr-review",
+    "~/.claude/skills/pr-review-loop",
+    "~/.claude/skills/shorten",
     "~/.claude/skills/teach"
   ],
   "retry": {

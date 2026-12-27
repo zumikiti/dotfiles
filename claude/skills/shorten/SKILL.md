@@ -66,6 +66,11 @@ perl -0pe 's{(```.*?```|`[^`\n]*`)}{ (my $c=$1) =~ s/<(\/?)details/<$1_details/g
 
 媒体固有の除外（PR の `## 動作確認` など）は媒体ごとのスキルが定義する。
 
+## 環境差（Claude Code / pi agent code）
+
+- 起動: Claude Code は `/shorten`、pi agent code は `/skill:shorten`
+- scratchpad: Claude Code は環境情報に示される Scratchpad directory、pi agent code などそれ以外では `mktemp -d` で作ったディレクトリを使う（`<名前>-before-$(date +%Y%m%d-%H%M%S)` の命名は共通）
+
 ## ユーザーから直接呼ばれたときの振る舞い
 
 他スキルから参照・読み込みされた場合、この節（退避・停止・反映）は適用しない。考え方・守り・計測コマンドだけを使い、退避・反映・停止は呼び出し元の手順に従う（呼び出し元に退避手順が無く、既存の文章を上書きする場合は、守りの退避を行う）。
