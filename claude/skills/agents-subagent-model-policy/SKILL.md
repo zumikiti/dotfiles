@@ -1,6 +1,6 @@
 ---
 name: agents-subagent-model-policy
-description: opencode と piagentcode のサブエージェント（Agentツール・Workflow）を起動する際のモデル選択方針。opencode では用途に応じたエージェントを選択し、pi では model を明示する。
+description: opencode と piagentcode のサブエージェント（Agentツール・Workflow）を起動する際のモデル選択方針。opencode では用途に応じたエージェントを選択し、pi では agent 定義の model で選ぶ。
 ---
 
 # サブエージェントのモデル使い分け方針（opencode / piagentcode）
@@ -8,7 +8,7 @@ description: opencode と piagentcode のサブエージェント（Agentツー�
 ツールごとにモデルの指定方法が異なるので、以下の書き分けに従うこと。
 
 - **opencode**: `task` ツールに `model` パラメータは無い。用途に応じて `subagent_type` を選ぶ。実モデルは `opencode/agents/*.md`（配置先 `~/.config/opencode/agents/`）の frontmatter `model:` で固定。トップレベルの `model` / `small_model`（`opencode.json`）はデフォルト・軽量タスクに効く。
-- **pi agent code**: サブエージェント起動時に `model` を省略せず明示する。省略すると親セッションのモデルを継承し、意図しないコスト・品質になる。
+- **pi agent code**: `subagent` ツールに `model` パラメータは無い。実モデルは `~/.pi/agent/agents/*.md` の frontmatter `model:` で決まり、`model:` を省いた定義は親セッションのモデル・thinking level を継承する。つまり「どの agent 定義を選ぶか」でモデルを決める（`model:` が現在の provider で使えるか確認する）。
 
 > このスキルは opencode / piagentcode 向け。Claude Code 専用の `subagent-model-policy` とは別物（AGENTS.md の「Claude-Only Skillsはロード禁止」条項に従う）。表の構成を変える場合は両スキルを横並びで更新すること。
 
