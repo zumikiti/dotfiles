@@ -29,6 +29,7 @@ pi-web-sessiond.service  session デーモン（pi を spawn し、セッショ�
 | 設定 | `~/.config/pi-web/config.json` |
 | unit | `~/.config/systemd/user/pi-web{,-sessiond}.service` |
 | 本体（npm 導入時） | `npm prefix -g` 配下、または `--prefix` で指定した先 |
+| 本体（project-scoped 導入時） | pi の拡張用 npm project の `node_modules/@jmfederico/pi-web` |
 | 本体（locked 導入時） | `${XDG_DATA_HOME:-~/.local/share}/pi-web/locked/current` |
 
 ## インストール
@@ -65,21 +66,6 @@ pi-web install
 npm prefix -g                       # 読み取り専用か確認
 npm install -g --prefix "$HOME/.local" --allow-scripts=node-pty @jmfederico/pi-web
 ```
-
-### 経路 3: pi の拡張用 npm ディレクトリに project-scoped で入っている場合
-
-`pi-web doctor` が `installation: local checkout` と出す構成は、`~/.pi/agent/npm`（pi 拡張用の project）の依存として `@jmfederico/pi-web` が入っているケースじゃ。この場合は `pi-web update` ではなく、その project で npm を叩いて更新する（最終確認日 2026-12-27、pi-web `1.202612.6`）。
-
-- **npm 11.19 以降**は project-scoped install で `--allow-scripts=node-pty` がエラー（`EALLOWSCRIPTS`）になる。代わりに一度 `npm install-scripts approve node-pty` で `package.json` の `allowScripts` に追記してから更新する:
-
-```bash
-cd ~/.pi/agent/npm
-npm install-scripts approve node-pty        # "allowScripts": { "node-pty@<ver>": true } が追記される
-npm install @jmfederico/pi-web@latest
-./node_modules/.bin/pi-web restart
-```
-
-- `~/.pi/agent/npm/node_modules/.bin` は PATH に載っていないことが多いので、`pi-web` コマンドは絶対パスかこの bin ディレクトリ経由で叩く。
 
 ### サービス登録
 
@@ -140,11 +126,11 @@ journalctl --user -u pi-web.service --no-pager | tail -50
 
 ### `Cannot find package '@earendil-works/...'` で落ちる
 
-pi-web は `@earendil-works/pi-*` を peerDependency として要求する。**npm 7 以降は peer が自動導入される**ので、通常は手動 symlink が不要じゃった。出る場合は、導入方法（`-g` / `--prefix` / locked）に対して peer が同じ node_modules ツリーに入っているかを確認する。以前必要だった symlink 細工は、この自動導入で不要になっている（最終確認日 2026-12-02、pi-web `1.202611.7`）。
+pi-web は `@earendil-works/pi-*` を peerDependency として要求する。**npm 7 以降は peer が自動導入される**ので、通常は手動 symlink が不要じゃった。出る場合は、導入方法（`-g` / `--prefix` / locked / project-scoped）に対して peer が同じ node_modules ツリーに入っているかを確認する。以前必要だった symlink 細工は、この自動導入で不要になっている（最終確認日 2026-12-02、pi-web `1.202611.7`）。
 
 なお peer の顔ぶれは版によって変わる（例: 以前は `pi-client` / `pi-protocol` を要求し、現在は `pi-ai` / `pi-agent-core` / `pi-coding-agent`）。**手順書の symlink 一覧を鵜呑みにせず、`npm view @jmfederico/pi-web peerDependencies` でその時点の正を引く**のが正解じゃ。
 
-`1.202612.6` では `@earendil-works/pi-*` の peer が `peerDependenciesMeta` で **optional** になっており（最終確認日 2026-12-27）、project-scoped install で更新すると `node_modules/@earendil-works/` が空になっても正常じゃ。実行時は systemd unit の `PI_WEB_PI_PACKAGE_DIR` がグローバル側の pi を指すので、そちらが使われる。
+`1.202612.6` では `@earendil-works/pi-*` の peer が `peerDependenciesMeta` で **optional** になっており（最終確認日 2026-12-27）、project-scoped install で更新すると `node_modules/@earendil-works/` が空になっても正常じゃ（診断で symlink を張る対応は不要）。実行時は systemd unit の `PI_WEB_PI_PACKAGE_DIR` がグローバル側の pi を指すので、そちらが使われる。この変数が消えると（unit の再生成時など）PATH の `pi` にフォールバックするため、project-scoped では特に `PI_WEB_PI_PACKAGE_DIR` が残っているかを確認する。
 
 ### node / pi が見つからない（サービス起動時）
 
@@ -191,6 +177,7 @@ pi-web uninstall                     # サービス停止 + unit 削除
 rm -f ~/.config/pi-web/config.json   # 設定
 sudo loginctl disable-linger "$USER" # linger を有効化していた場合
 npm uninstall -g @jmfederico/pi-web  # npm 導入した場合（--prefix を付けたなら同じ prefix で）
+npm uninstall @jmfederico/pi-web     # project-scoped 導入した場合（その project ディレクトリで）
 rm -rf "${XDG_DATA_HOME:-$HOME/.local/share}/pi-web"  # locked 導入の残骸
 ```
 
@@ -207,5 +194,17 @@ pi-web version --check
 
 で整合を確認し、`/api/pi-web/version` の `installedVersion` と `runtimeVersion` が揃っていることまで見る。自動更新は掛けず、上げたときはセッション復元とターミナルを一度触って確認する、と決めておくのが無難じゃ。
 
-- pi 本体を上げたときも **`pi-web restart` が必要**じゃ（最終確認日 2026-12-27）。sessiond は unit の `PI_WEB_PI_PACKAGE_DIR` 経由でグローバルの pi を読むため、pi だけ上げて再起動しないと版が古いままになる（`pi-web doctor` の `Session daemon uses Pi X` が実態を教えてくれる）。
-- 上の経路 3（project-scoped install）の場合は、更新後に `pi-web update` ではなく同じ project で `npm install @jmfederico/pi-web@latest` を使う。
+- pi 本体を上げたときも **`pi-web restart` が必要**じゃ（最終確認日 2026-12-27）。sessiond は unit の `PI_WEB_PI_PACKAGE_DIR` 経由でグローバルの pi を読むため、pi だけ上げて再起動しないと版が古いままになる（`pi-web doctor` の `Running services:` 配下の `pi:` 行、または `Pi support:` の `✓ Pi <ver>` 行で実態を確認できる）。
+
+### project-scoped install（pi の拡張用 npm project）の場合
+
+`pi-web doctor` の `Installed packages:` に出るパスが project の `node_modules/@jmfederico/pi-web` を指している構成じゃ。`installation: local checkout` は git checkout の開発時にも付くラベルなので、パスが `node_modules` 配下であることを確認してから project ディレクトリを特定する（`Running services:` の `installation:` はサービス稼働中のみ出る）。この構成では `pi-web update` は使えない（git checkout 前提のため）。project で npm を叩く（最終確認日 2026-12-27、pi-web `1.202612.6`）:
+
+```bash
+cd <project dir>
+npm install @jmfederico/pi-web@latest
+./node_modules/.bin/pi-web restart   # bin は PATH に載っていないことが多い
+```
+
+- npm 11.19.0 時点（最終確認日 2026-12-27）は project-scoped install で `--allow-scripts=node-pty` がエラー（`EALLOWSCRIPTS`）になる。install script の承認は `package.json` の `allowScripts` に書く。
+- `npm install-scripts approve node-pty` は導入済みパッケージにしか効かず、未導入だと `ENOMATCH` で落ちる。承認は `node-pty@<ver>` の版固定なので、**`node-pty` の版が上がったら**承認し直してから `npm rebuild node-pty` する（承認されない版は警告だけで install が成功し、ターミナル機能だけ壊れる）。版を固定したくない場合は `npm install-scripts approve node-pty --no-allow-scripts-pin` を使う。
