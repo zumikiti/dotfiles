@@ -21,7 +21,7 @@ permissions:
 jobs:
   pr_agent:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 15
     # 同じ PR で ready_for_review と review_requested が続けて発火したときや
     # /review を連打したときに、同じコメントの更新が競合しないよう直列化する
     concurrency:
@@ -49,9 +49,10 @@ jobs:
           config.model: "openrouter/tencent/hy4.1-flash"
           config.fallback_models: '["openrouter/deepseek/deepseek-v4.1-flash-1214"]'
           config.response_language: "ja-JP"
-          # 推論トークンで出力枠を使い切って空応答になるのを防ぐ（既定は provider 任せ）
-          config.max_output_tokens: "16384"
-          # 推論も完走できる範囲に抑える。deepseek は low でも 16k を使い切るため primary は hy4.1-flash
+          # 推論トークンで出力枠を使い切って空応答になるのを防ぐ。
+          # reasoning=low でも 16k では足りず空応答になったため 32k 確保する（既定は provider 任せ）
+          config.max_output_tokens: "32768"
+          # 推論は low に固定。none にすると既存修正の誤指摘が増えた
           openrouter.reasoning_effort: "low"
           # 指摘が改善したら approve できるようにする。判定は no_concerns_found のときだけ
           config.enable_auto_approval: "true"
