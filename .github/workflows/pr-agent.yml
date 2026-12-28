@@ -1,0 +1,47 @@
+name: PR Agent
+
+# public repo なので、workflow を起動できるのはオーナー（自分）の PR とコメントだけに絞る。
+# 他人の fork PR は `if` で丸ごと弾く。issue_comment は base repo の文脈で走り
+# secret と write トークンが使えるため、コメント主の確認が特に重要。
+on:
+  # 下書きを ready にしたときと、レビュアーを明示指定したときだけ自動レビューする。
+  # push ごとの再レビューは `/review` コメントでオンデマンド実行する
+  pull_request:
+    types: [ready_for_review, review_requested]
+  issue_comment:
+    types: [created]
+
+permissions:
+  contents: read
+  issues: write
+  pull-requests: write
+
+jobs:
+  pr_agent:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    if: >-
+      github.event.sender.type != 'Bot' && (
+        (github.event_name == 'pull_request' &&
+         github.event.pull_request.user.login == github.repository_owner) ||
+        (github.event_name == 'issue_comment' &&
+         github.event.issue.pull_request &&
+         github.event.comment.user.login == github.repository_owner &&
+         startsWith(github.event.comment.body, '/'))
+      )
+    steps:
+      # action の wrapper を SHA ピンしても実行イメージは Docker Hub の可変タグ
+      # `pragent/pr-agent:github_action` から取られるため、イメージを digest で固定する。
+      # 更新は Renovate の digest 更新 PR を確認してから手で上げる（^v\d+$ ルールの対象外）
+      - name: PR Agent
+        uses: docker://pragent/pr-agent@sha256:94c7134dc1d6addde4e3d62738d6076996e3cf0ef561fc5e15eb72d46667e2dd # 0.51.0-github_action
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          OPENROUTER__KEY: ${{ secrets.OPENROUTER_API_KEY }}
+          config.model: "openrouter/deepseek/deepseek-v4.1-flash-1214"
+          config.fallback_models: '["openrouter/tencent/hy4.1-flash"]'
+          config.response_language: "ja-JP"
+          github_action_config.auto_review: "true"
+          github_action_config.auto_describe: "false"
+          github_action_config.auto_improve: "false"
+          github_action_config.pr_actions: '["ready_for_review", "review_requested"]'
