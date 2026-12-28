@@ -1,8 +1,8 @@
 name: PR Agent
 
 # public repo なので、workflow を起動できるのはオーナー（自分）の PR とコメントだけに絞る。
-# 他人の fork PR は `if` で丸ごと弾く。issue_comment は base repo の文脈で走り
-# secret と write トークンが使えるため、コメント主の確認が特に重要。
+# 他人の fork PR は `if` で丸ごと弾く（issue_comment は PR 作成者も確認する）。
+# issue_comment は base repo の文脈で走り secret と write トークンが使えるため、確認が特に重要。
 on:
   # 下書きを ready にしたときと、レビュアーを明示指定したときだけ自動レビューする。
   # push ごとの再レビューは `/review` コメントでオンデマンド実行する
@@ -20,12 +20,18 @@ jobs:
   pr_agent:
     runs-on: ubuntu-latest
     timeout-minutes: 10
+    # 同じ PR で ready_for_review と review_requested が続けて発火したときや
+    # /review を連打したときに、同じコメントの更新が競合しないよう直列化する
+    concurrency:
+      group: pr-agent-${{ github.event.pull_request.number || github.event.issue.number }}
+      cancel-in-progress: false
     if: >-
       github.event.sender.type != 'Bot' && (
         (github.event_name == 'pull_request' &&
          github.event.pull_request.user.login == github.repository_owner) ||
         (github.event_name == 'issue_comment' &&
          github.event.issue.pull_request &&
+         github.event.issue.user.login == github.repository_owner &&
          github.event.comment.user.login == github.repository_owner &&
          startsWith(github.event.comment.body, '/'))
       )
