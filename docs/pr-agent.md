@@ -19,7 +19,7 @@
 
 - primary: `openrouter/tencent/hy4.1-flash`、fallback: `openrouter/deepseek/deepseek-v4.1-flash-1214`
 - `openrouter.reasoning_effort: low`、`config.max_output_tokens: 32768`。推論で出力枠を使い切って空応答になるのを防ぐため、16k では不足した
-- 実行イメージは `pragent/pr-agent` を digest で固定（action の SHA ピンだけでは可変タグ `github_action` が使われる）。更新は Renovate の digest 更新 PR を確認して手で上げる
+- 実行イメージは `pragent/pr-agent:github_action` をタグ併記で digest 固定する（action の SHA ピンだけでは可変タグ `github_action` が使われる。digest だけだと Renovate が latest＝CLI イメージの digest に更新して壊す）。更新は Renovate の digest 更新 PR を確認して手で上げる
 
 ## auto approve
 
