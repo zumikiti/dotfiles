@@ -4,10 +4,12 @@ name: PR Agent
 # 他人の fork PR は `if` で丸ごと弾く（issue_comment は PR 作成者も確認する）。
 # issue_comment は base repo の文脈で走り secret と write トークンが使えるため、確認が特に重要。
 on:
-  # 下書きを ready にしたときと、レビュアーを明示指定したときだけ自動レビューする。
+  # 下書きを ready にしたときと、レビュアーを明示指定したときに自動レビューする。
+  # synchronize は push 時に自動 approve を取り下げるためだけに拾う
+  # （pr_actions に入っていないので push ではレビューを再実行しない）。
   # push ごとの再レビューは `/review` コメントでオンデマンド実行する
   pull_request:
-    types: [ready_for_review, review_requested]
+    types: [ready_for_review, review_requested, synchronize]
   issue_comment:
     types: [created]
 
@@ -44,13 +46,17 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           OPENROUTER__KEY: ${{ secrets.OPENROUTER_API_KEY }}
-          config.model: "openrouter/deepseek/deepseek-v4.1-flash-1214"
-          config.fallback_models: '["openrouter/tencent/hy4.1-flash"]'
+          config.model: "openrouter/tencent/hy4.1-flash"
+          config.fallback_models: '["openrouter/deepseek/deepseek-v4.1-flash-1214"]'
           config.response_language: "ja-JP"
           # 推論トークンで出力枠を使い切って空応答になるのを防ぐ（既定は provider 任せ）
           config.max_output_tokens: "16384"
-          # reasoning_effort low では推論が 16k トークンを使い切り空応答になったため無効化する
-          openrouter.reasoning_effort: "none"
+          # 推論も完走できる範囲に抑える。deepseek は low でも 16k を使い切るため primary は hy4.1-flash
+          openrouter.reasoning_effort: "low"
+          # 指摘が改善したら approve できるようにする。判定は no_concerns_found のときだけ
+          config.enable_auto_approval: "true"
+          pr_reviewer.require_risk_assessment: "true"
+          pr_reviewer.require_merge_recommendation: "true"
           # primary が失敗したら時間をかけずに fallback へ移る
           config.num_retries: "1"
           github_action_config.auto_review: "true"
