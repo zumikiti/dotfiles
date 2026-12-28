@@ -33,4 +33,4 @@ workflow や lockfile を触る PR は条件に掛かるので approve されな
 
 ## 他のリポジトリへ展開するとき
 
-モデル・ガード・approve の設定は共有したいので、2 リポジトリ目が必要になったら `on: workflow_call` の reusable workflow にして、各リポジトリから `uses: zumikiti/dotfiles/.github/workflows/pr-agent.yml@main` で呼ぶ。リポジトリごとに必要なのは、Actions の Repository secrets への OpenRouter キーの登録だけ。
+モデル・ガード・approve の設定は共有したいので、2 リポジトリ目が必要になったら `on: workflow_call` の reusable workflow にして、各リポジトリから `uses: zumikiti/dotfiles/.github/workflows/pr-agent.yml@main` で呼ぶ。リポジトリごとに必要なのは、Actions の Repository secrets への OpenRouter キーの登録と、呼び出し側の `secrets: inherit`（または明示的な `secrets:` 指定）じゃ。
