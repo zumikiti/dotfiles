@@ -25,6 +25,11 @@
       "automerge": true
     },
     {
+      "description": "patch 更新はチェック成功後に Renovate 自身がマージする（npm は既存ルールの minimumReleaseAge で公開 3 日後から提案される）。minor / major は手動で確認する",
+      "matchUpdateTypes": ["patch"],
+      "automerge": true
+    },
+    {
       "description": "npm は公開後 72 時間以内なら unpublish でき、Merge Confidence も 3 日未満は High にならないため、npm（renovate）の更新は公開 3 日後から提案する。git-refs（fisher）はリリース日時を持たず無期限保留になるので npm に限定する",
       "matchDatasources": ["npm"],
       "minimumReleaseAge": "3 days"

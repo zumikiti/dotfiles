@@ -6,6 +6,10 @@ on:
   pull_request:
     branches: [ main ]
 
+# repo の default workflow permission は read。必要な権限だけ明示する
+permissions:
+  contents: read
+
 jobs:
   lint-and-format-nvim: # ジョブ名をより具体的に
     name: Lint and Format Check (nvim Lua) # ジョブ名をより具体的に
