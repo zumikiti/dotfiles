@@ -1,0 +1,34 @@
+# PR-Agent による PR 自動レビュー
+
+`.github/workflows/pr-agent.yml` で [PR-Agent](https://github.com/the-pr-agent/pr-agent) を回すための設定メモ。導入の経緯と運用上の注意を残す。
+
+## 起動のしかた
+
+| きっかけ | 動き |
+|---|---|
+| PR を draft から ready にする | 自動でレビュー（`/review`）し、PR にコメントする |
+| レビュアーを指定する | 同上 |
+| オーナーが PR に `/review` などをコメント | オンデマンドでコマンド実行（`pr-agent.yml` が default branch にあってから有効） |
+| ブランチに push する | 自動 approve の取り下げのみ（レビューは再実行しない） |
+
+起動できるのはオーナーの PR と、オーナー自身のコメントだけ。public repo なので、他人の fork PR や第三者コメントでは workflow を動かさない（`if:` のガード）。
+
+## モデルと実行環境
+
+- primary: `openrouter/tencent/hy4.1-flash`、fallback: `openrouter/deepseek/deepseek-v4.1-flash-1214`
+- `openrouter.reasoning_effort: low`、`config.max_output_tokens: 32768`。推論で出力枠を使い切って空応答になるのを防ぐため、16k では不足した
+- 実行イメージは `pragent/pr-agent` を digest で固定（action の SHA ピンだけでは可変タグ `github_action` が使われる）。更新は Renovate の digest 更新 PR を確認して手で上げる
+
+## auto approve
+
+`config.enable_auto_approval` を有効にしており、レビュー結果が次の条件をすべて満たしたときだけ push した commit に approve が付く。
+
+- merge recommendation が `no_concerns_found`（risk level が medium 以上だと付かない）
+- 全 diff をレビューできている
+- CI が通っている、変更行数が 100 以内、sensitive paths（`.github/workflows/**` など）を触っていない
+
+workflow や lockfile を触る PR は条件に掛かるので approve されない。approve 後に push すると `synchronize` で取り下げられる。
+
+## 他のリポジトリへ展開するとき
+
+モデル・ガード・approve の設定は共有したいので、2 リポジトリ目が必要になったら `on: workflow_call` の reusable workflow にして、各リポジトリから `uses: zumikiti/dotfiles/.github/workflows/pr-agent.yml@main` で呼ぶ。リポジトリごとに必要なのは、Actions の Repository secrets への OpenRouter キーの登録だけ。
