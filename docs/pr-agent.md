@@ -15,6 +15,8 @@
 
 ## モデルと実行環境
 
+レビューには 1〜3 分ほどかかる。
+
 - primary: `openrouter/tencent/hy4.1-flash`、fallback: `openrouter/deepseek/deepseek-v4.1-flash-1214`
 - `openrouter.reasoning_effort: low`、`config.max_output_tokens: 32768`。推論で出力枠を使い切って空応答になるのを防ぐため、16k では不足した
 - 実行イメージは `pragent/pr-agent` を digest で固定（action の SHA ピンだけでは可変タグ `github_action` が使われる）。更新は Renovate の digest 更新 PR を確認して手で上げる
