@@ -41,6 +41,12 @@ jobs:
           config.model: "openrouter/deepseek/deepseek-v4.1-flash-1214"
           config.fallback_models: '["openrouter/tencent/hy4.1-flash"]'
           config.response_language: "ja-JP"
+          # 推論トークンで出力枠を使い切って空応答になるのを防ぐ（既定は provider 任せ）
+          config.max_output_tokens: "16384"
+          # 既定の reasoning は遅く 2 分の ai_timeout を超えるため low に固定する
+          openrouter.reasoning_effort: "low"
+          # primary が失敗したら時間をかけずに fallback へ移る
+          config.num_retries: "1"
           github_action_config.auto_review: "true"
           github_action_config.auto_describe: "false"
           github_action_config.auto_improve: "false"
