@@ -93,7 +93,7 @@ CodeRabbit の指摘は `gh api repos/<repo>/pulls/<N>/comments --jq '.[] | sele
 
 ### 5-2. 修正があれば毎回 `pr-review-loop` を回す（必須）
 
-CodeRabbit の指摘への修正は、まだ誰にもレビューされていない新規コードで、新たな問題を持ち込みうる。そのため、手順 5 でコミットが 1 つ以上出た周は、**毎回、省略せず**、`@coderabbitai review` を再依頼する前に `pr-review-loop` を回す。返信だけでコミットが無かった周（不採用・スコープ外の返信のみ）は、この手順を飛ばして手順 6 へ進む。
+CodeRabbit の指摘への修正は、まだ誰にもレビューされていない新規コードで、新たな問題を持ち込みうる。そのため、手順 5 でコミットが 1 つ以上出た周は、**毎回、省略せず**、`@coderabbitai review` を再依頼する前に `pr-review-loop` を回す。返信だけでコミットが無かった周は、この手順を飛ばして手順 6 へ進む。
 
 - 手順 5 の修正をコミットし、検証を通したら、`pr-review-loop` を起動する前に push する（`pr-review-loop` は `gh pr diff` / `gh pr view` で差分を取るため、push 済みのコミットしか見えない。未 push の修正はレビューをすり抜ける）。Skill で `pr-review-loop <PR番号>` を起動するとき、この周で足したコミット範囲（`<修正前の headSha>..HEAD`）を重点的に見るよう伝える。`pr-review-loop` が足すコミットの push・PR 本文更新・CI 監視は `pr-review-loop` 自身が行い、手順 6 の再依頼はその最終 head に対して行う
 - `pr-review-loop` の最終レポートと CI 監視の終了を両方待ってから、手順 6 へ進む（「収束」だけでは足りない）
@@ -103,7 +103,7 @@ CodeRabbit の指摘への修正は、まだ誰にもレビューされていな
 
 ### 6. 再依頼は 1 回だけ
 
-修正（手順 5-2 の `pr-review-loop` と CI 監視の完了後）、または不採用の返信をまとめて終えた後に、`@coderabbitai review` を 1 回投稿する。複数回の push を挟むなら、最後の push の後に 1 回だけ。同じ head への二重投稿をしない。
+修正（手順 5-2 の `pr-review-loop` と CI 監視の完了後）、またはコミットの無い周の返信をまとめて終えた後に、`@coderabbitai review` を 1 回投稿する。複数回の push を挟むなら、最後の push の後に 1 回だけ。同じ head への二重投稿をしない。
 レート制限のときは次の流れにする。
 1. 返信に書かれた分数だけ待つ。
 2. `gh pr comment <N> --body "@coderabbitai rate limit"` を投稿し、返信が「Reviews are available now」であることを確認する。投稿後の待ちは 30 秒とし、返信が無ければ 30 秒間隔で再確認する（長い sleep を入れない）。分数が返ったらその分だけ待って再確認する。
