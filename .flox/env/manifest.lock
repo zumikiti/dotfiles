@@ -108,7 +108,7 @@
         "version": "0.19.1"
       },
       "workmux": {
-        "pkg-path": "flox/workmux",
+        "pkg-path": "agent-stacks/workmux",
         "pkg-group": "workmux"
       },
       "worktrunk": {
@@ -2961,29 +2961,27 @@
     {
       "attr_path": "workmux",
       "broken": false,
-      "derivation": "/nix/store/7d6qm9x9bzbc3vfhd4414vbh4n7nip7q-workmux-0.1.276.drv",
+      "derivation": "/nix/store/88jqychndafvml7p6ixksq9y5di2a4kk-workmux-0.1.290.drv",
       "description": "Git worktrees + tmux windows for zero-friction parallel dev",
       "install_id": "workmux",
       "license": "MIT",
-      "locked_url": "https://github.com/flox/floxenvs?rev=8fdc4f3d1c927040a6eeacc0a0db6c6afffc7c04",
-      "name": "workmux-0.1.276",
+      "locked_url": "file:///var/spool/publish-agent-stacks/work/tmp.quG7S8WTKe?rev=d928f24319524a1e72765f0d5708fe264743bbe3",
+      "name": "workmux-0.1.290",
       "pname": "workmux",
-      "rev": "8fdc4f3d1c927040a6eeacc0a0db6c6afffc7c04",
-      "rev_count": 28641,
-      "rev_date": "2026-10-14T08:09:25Z",
-      "scrape_date": "2026-12-02T15:20:08.061945934Z",
+      "rev": "d928f24319524a1e72765f0d5708fe264743bbe3",
+      "rev_count": 1,
+      "rev_date": "2026-12-26T16:34:12Z",
+      "scrape_date": "2026-12-29T02:31:36.051058Z",
       "stabilities": [
-        "unstable",
-        "staging",
-        "stable"
+        "unstable"
       ],
       "unfree": false,
-      "version": "0.1.276",
+      "version": "0.1.290",
       "outputs_to_install": [
         "out"
       ],
       "outputs": {
-        "out": "/nix/store/7bgmpcmr5ha7l3gsz6w0brggga8bmvrb-workmux-0.1.276"
+        "out": "/nix/store/v6fasmv8svr2kygnkp04k51vawv28y7j-workmux-0.1.290"
       },
       "system": "aarch64-darwin",
       "group": "workmux",
@@ -2992,29 +2990,27 @@
     {
       "attr_path": "workmux",
       "broken": false,
-      "derivation": "/nix/store/067ph1jzlbms8lci24z8yk80x51dqw67-workmux-0.1.276.drv",
+      "derivation": "/nix/store/9j88n5pplkshfvwbxxaq0qpbs7z2g8ws-workmux-0.1.290.drv",
       "description": "Git worktrees + tmux windows for zero-friction parallel dev",
       "install_id": "workmux",
       "license": "MIT",
-      "locked_url": "https://github.com/flox/floxenvs?rev=8fdc4f3d1c927040a6eeacc0a0db6c6afffc7c04",
-      "name": "workmux-0.1.276",
+      "locked_url": "file:///var/spool/publish-agent-stacks/work/tmp.WbrBxidcdw?rev=3ec847ce1803115ae89726e83392f4068829d972",
+      "name": "workmux-0.1.290",
       "pname": "workmux",
-      "rev": "8fdc4f3d1c927040a6eeacc0a0db6c6afffc7c04",
-      "rev_count": 28641,
-      "rev_date": "2026-10-14T08:09:25Z",
-      "scrape_date": "2026-12-02T15:20:08.061947518Z",
+      "rev": "3ec847ce1803115ae89726e83392f4068829d972",
+      "rev_count": 1,
+      "rev_date": "2026-12-27T13:14:31Z",
+      "scrape_date": "2026-12-29T02:31:36.051358Z",
       "stabilities": [
-        "unstable",
-        "staging",
-        "stable"
+        "unstable"
       ],
       "unfree": false,
-      "version": "0.1.276",
+      "version": "0.1.290",
       "outputs_to_install": [
         "out"
       ],
       "outputs": {
-        "out": "/nix/store/wa1qpq5f1gv20rcaagh1pfzramxilzs6-workmux-0.1.276"
+        "out": "/nix/store/p90743ajgd9wh37r2yh5vi2fd2888nzd-workmux-0.1.290"
       },
       "system": "aarch64-linux",
       "group": "workmux",
@@ -3023,29 +3019,27 @@
     {
       "attr_path": "workmux",
       "broken": false,
-      "derivation": "/nix/store/gq3z4kggvl0pcdsblfa2kczpnklxp15b-workmux-0.1.276.drv",
+      "derivation": "/nix/store/az6j4szvnq5n24lrw2q9q2c8mwh5w602-workmux-0.1.290.drv",
       "description": "Git worktrees + tmux windows for zero-friction parallel dev",
       "install_id": "workmux",
       "license": "MIT",
-      "locked_url": "https://github.com/flox/floxenvs?rev=8fdc4f3d1c927040a6eeacc0a0db6c6afffc7c04",
-      "name": "workmux-0.1.276",
+      "locked_url": "file:///var/spool/publish-agent-stacks/work/tmp.gZS0wVLdfu?rev=b5309dde1cb1a8529e13e05e6e6d3e946a08b1e9",
+      "name": "workmux-0.1.290",
       "pname": "workmux",
-      "rev": "8fdc4f3d1c927040a6eeacc0a0db6c6afffc7c04",
-      "rev_count": 28641,
-      "rev_date": "2026-10-14T08:09:25Z",
-      "scrape_date": "2026-12-02T15:20:08.061949143Z",
+      "rev": "b5309dde1cb1a8529e13e05e6e6d3e946a08b1e9",
+      "rev_count": 1,
+      "rev_date": "2026-12-27T06:13:18Z",
+      "scrape_date": "2026-12-29T02:31:36.051361Z",
       "stabilities": [
-        "unstable",
-        "staging",
-        "stable"
+        "unstable"
       ],
       "unfree": false,
-      "version": "0.1.276",
+      "version": "0.1.290",
       "outputs_to_install": [
         "out"
       ],
       "outputs": {
-        "out": "/nix/store/v0f2d7sh7cwsqd95ci67i3hyg7bwmlwp-workmux-0.1.276"
+        "out": "/nix/store/s3zmi49rralrb2a685ixpgaidcrcbymx-workmux-0.1.290"
       },
       "system": "x86_64-linux",
       "group": "workmux",
