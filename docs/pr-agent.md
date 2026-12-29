@@ -27,7 +27,7 @@
 
 - merge recommendation が `no_concerns_found`（risk level が medium 以上だと付かない）
 - 全 diff をレビューできている
-- CI が通っている、変更行数が 100 以内、sensitive paths（`.github/workflows/**` など）を触っていない
+- CI が通っている、変更行数（追加＋削除の合計、テストや docs も含む）が 400 以内、sensitive paths（`.github/workflows/**` など）を触っていない
 
 workflow や lockfile を触る PR は条件に掛かるので approve されない。approve 後に push すると `synchronize` で取り下げられる。
 
@@ -38,3 +38,4 @@ workflow や lockfile を触る PR は条件に掛かるので approve されな
 - Actions の Repository secrets への OpenRouter キーの登録と、呼び出し側の `secrets: inherit`（または明示的な `secrets:` 指定）
 - 呼び出し側の workflow の `permissions:` で `contents: read` / `issues: write` / `pull-requests: write` / `checks: read` / `statuses: read` を明示する。既定権限が read のままだと PR コメント・approve ができず、`checks: read` / `statuses: read` が無いと private リポジトリで CI 状態を読めない（reusable workflow 側と両方に要る）
 - auto approve を使うなら、repo 設定の「Allow GitHub Actions to create and approve pull requests」を有効にする
+- 行数上限（`pr_reviewer.max_changed_lines=400`）は共有 workflow 側の固定値（host-only で呼び出し側の `.pr_agent.toml` からは上書きできない）じゃ

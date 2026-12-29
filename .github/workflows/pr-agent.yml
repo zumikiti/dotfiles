@@ -67,6 +67,9 @@ jobs:
           openrouter.reasoning_effort: "low"
           # 指摘が改善したら approve できるようにする。判定は no_concerns_found のときだけ
           config.enable_auto_approval: "true"
+          # host-only の既定値 100 行は機能 PR の常態より厳しいため 400 行に緩める
+          # （.pr_agent.toml では変更できない host 設定なので env で渡す。issue #149）
+          pr_reviewer.max_changed_lines: "400"
           pr_reviewer.require_risk_assessment: "true"
           pr_reviewer.require_merge_recommendation: "true"
           # primary が失敗したら時間をかけずに fallback へ移る
