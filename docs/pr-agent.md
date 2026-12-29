@@ -27,7 +27,7 @@
 
 - merge recommendation が `no_concerns_found`（risk level が medium 以上だと付かない）
 - 全 diff をレビューできている
-- CI が通っている、変更行数が 100 以内、sensitive paths（`.github/workflows/**` など）を触っていない
+- CI が通っている、変更行数が 400 以内、sensitive paths（`.github/workflows/**` など）を触っていない
 
 workflow や lockfile を触る PR は条件に掛かるので approve されない。approve 後に push すると `synchronize` で取り下げられる。
 
