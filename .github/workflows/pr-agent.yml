@@ -4,6 +4,12 @@ name: PR Agent
 # 他人の fork PR は `if` で丸ごと弾く（issue_comment は PR 作成者も確認する）。
 # issue_comment は base repo の文脈で走り secret と write トークンが使えるため、確認が特に重要。
 on:
+  # 他リポジトリから reusable workflow として呼ぶ（docs/pr-agent.md の「他のリポジトリへ展開するとき」）。
+  # 呼び出し側は secrets: inherit か、この secret の明示指定で OPENROUTER_API_KEY を渡す。
+  workflow_call:
+    secrets:
+      OPENROUTER_API_KEY:
+        required: true
   # 下書きを ready にしたときと、レビュアーを明示指定したときに自動レビューする。
   # synchronize は push 時に自動 approve を取り下げるためだけに拾う
   # （pr_actions に入っていないので push ではレビューを再実行しない）。
