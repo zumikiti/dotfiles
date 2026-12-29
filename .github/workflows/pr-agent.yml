@@ -23,6 +23,8 @@ permissions:
   contents: read
   issues: write
   pull-requests: write
+  # private リポジトリから呼ばれたときも CI 状態を読めるようにする（auto approve の判定に必要）
+  checks: read
 
 jobs:
   pr_agent:

@@ -33,4 +33,8 @@ workflow や lockfile を触る PR は条件に掛かるので approve されな
 
 ## 他のリポジトリへ展開するとき
 
-モデル・ガード・approve の設定は共有したいので、2 リポジトリ目が必要になったら `on: workflow_call` の reusable workflow にして、各リポジトリから `uses: zumikiti/dotfiles/.github/workflows/pr-agent.yml@main` で呼ぶ。リポジトリごとに必要なのは、Actions の Repository secrets への OpenRouter キーの登録と、呼び出し側の `secrets: inherit`（または明示的な `secrets:` 指定）じゃ。
+モデル・ガード・approve の設定は共有したいので、`on: workflow_call` の reusable workflow になっており、各リポジトリから `uses: zumikiti/dotfiles/.github/workflows/pr-agent.yml@main` で呼ぶ。リポジトリごとに必要なのは次のとおりじゃ。
+
+- Actions の Repository secrets への OpenRouter キーの登録と、呼び出し側の `secrets: inherit`（または明示的な `secrets:` 指定）
+- 呼び出し側の workflow の `permissions:` で `contents: read` / `issues: write` / `pull-requests: write` / `checks: read` を明示する。既定権限が read のままだと PR コメント・approve ができず、`checks: read` が無いと private リポジトリで CI 状態を読めない（reusable workflow 側と両方に要る）
+- auto approve を使うなら、repo 設定の「Allow GitHub Actions to create and approve pull requests」を有効にする
