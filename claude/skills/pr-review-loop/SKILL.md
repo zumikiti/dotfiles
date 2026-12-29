@@ -66,7 +66,7 @@ allowed-tools:
    - pi ではセキュリティ観点と「運用の整合性」だけ `reviewer-deepseek`（DeepSeek V4.1 Flash）に固定する。実測（同じ差分の 3 モデル比較）で指摘の的中率が最も高く、単価も最安のため。他の観点は `reviewer-pi`（hy4.1 flash）に振る
    - インフラ・CI 中心（workflow, task definition, Dockerfile 等）: **デプロイ運用の整合性・障害リスク** / セキュリティ / コード品質+重複
    - 両方にまたがる差分: インフラ・CI 中心の3本を使い、コード品質+重複の担当にアプリ側の型安全性・メンテナンス性も持たせる（観点は最大4本まで）
-   - 「運用の整合性」観点は、共有リソースの奪い合い・適用順序の依存・「緑なのに壊れる」経路を具体的に洗わせる。この観点は判断を伴うので上位モデルに倒す（Claude Code は opus。`reviewer` / `planner` / `scout` / `worker` は `claude-*` 固定で起動できぬ）
+   - 「運用の整合性」観点は、共有リソースの奪い合い・適用順序の依存・「緑なのに壊れる」経路を具体的に洗わせる。この観点は判断を伴うので上位モデルに倒す（Claude Code は opus、pi は `reviewer-deepseek`。pi の `reviewer` / `planner` / `scout` / `worker` は `claude-*` 固定で起動できない）
 
 ### 1. ラウンド 1: レビュー
 
