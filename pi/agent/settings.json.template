@@ -10,13 +10,14 @@
   "defaultThinkingLevel": "high",
   "skills": [
     "~/.claude/skills/agents-subagent-model-policy",
-    "~/.claude/skills/code-review",
     "~/.claude/skills/commit",
     "~/.claude/skills/create-pr",
     "~/.claude/skills/grill-with-docs",
     "~/.claude/skills/grilling",
     "~/.claude/skills/jj-commit",
     "~/.claude/skills/pr-review",
+    "~/.claude/skills/pr-review-loop",
+    "~/.claude/skills/shorten",
     "~/.claude/skills/teach"
   ],
   "retry": {
@@ -45,8 +46,8 @@
     ]
   },
   "enabledModels": [
-    "openrouter/deepseek/deepseek-v4.1-flash-1017",
-    "openrouter/tencent/hy4-flash",
+    "openrouter/deepseek/deepseek-v4.1-flash-1214",
+    "openrouter/tencent/hy4.1-flash",
     "openrouter/tencent/hy4",
     "oxlm/Qwen3.8-27B-4bit",
     "oxlm/gemma-4-31b-it-4bit",
