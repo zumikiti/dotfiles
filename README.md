@@ -32,9 +32,7 @@ Linux では `flox activate` 時に `hook.on-activate` が `~/.profile` に管�
 
 ## install fish
 ```sh
-# install fnm && node
-brew install fnm
-
+# fnm は flox 環境に含まれる（.node-version / .nvmrc のあるディレクトリで Node を自動切替）
 fish
 
 # Linux ではログインし直すと ~/.profile 経由で dotfiles の flox 環境に入り fish が起動する
