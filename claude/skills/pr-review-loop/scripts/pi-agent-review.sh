@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
 # Run a pi agent definition as a read-only PR reviewer (non-interactive).
 #
-# Why this exists: `subagent` spawns `pi` with this process's environment intact,
-# so from a PI WEB session the child inherits PI_WEB_SESSION=1 and aborts with
+# Why this exists: when pi runs embedded in a host (e.g. PI WEB's sessiond),
+# the subagent extension can mis-detect argv[1] as the pi CLI and abort with
 # SessiondStateOwnershipConflictError. Falling back to a hand-written
 # `pi --model ...` command is how an outdated unmarked DeepSeek model got used.
 # This wrapper strips the PI WEB/session env and reads model/tools from the agent
