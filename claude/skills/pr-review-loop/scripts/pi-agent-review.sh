@@ -44,10 +44,10 @@ frontmatter=$(awk 'NR == 1 { if ($0 == "---") { in_fm = 1; next } else exit 2 }
   exit 2
 }
 
-model=$(printf '%s\n' "$frontmatter" | sed -n 's/^model:[[:space:]]*//p' | head -n 1 | sed 's/[[:space:]]*$//')
+model=$(printf '%s\n' "$frontmatter" | sed -n 's/^model:[[:space:]]*//p' | head -n 1 | sed -E 's/[[:space:]]+#.*$//; s/[[:space:]]*$//')
 model=${model#\"}; model=${model%\"}; model=${model#\'}; model=${model%\'}
 
-tools=$(printf '%s\n' "$frontmatter" | sed -n 's/^tools:[[:space:]]*//p' | head -n 1 | sed 's/[[:space:]]*$//')
+tools=$(printf '%s\n' "$frontmatter" | sed -n 's/^tools:[[:space:]]*//p' | head -n 1 | sed -E 's/[[:space:]]+#.*$//; s/[[:space:]]*$//')
 if [ -z "$tools" ]; then
   tools="read, grep, find, ls"
 fi
@@ -70,7 +70,7 @@ trap 'rm -f "$body_file"' EXIT
 awk 'NR == 1 { in_fm = ($0 == "---"); next }
   in_fm && $0 == "---" { body = 1; next }
   body { print }' "$agent_file" > "$body_file"
-if [ ! -s "$body_file" ]; then
+if ! grep -q '[^[:space:]]' "$body_file"; then
   echo "empty system prompt: $agent_file" >&2
   exit 2
 fi
