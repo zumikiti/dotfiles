@@ -12,6 +12,11 @@ function j --wraps=zi --description 'alias j=zi'
   zi $argv;
 end
 
+# fnm: switch Node per .node-version / .nvmrc
+if status is-interactive; and command -q fnm
+  fnm env --use-on-cd --shell fish | source
+end
+
 ### MY FUNCTIONS
 # nvim
 function nv --wraps=nv --wraps='nvim' --description 'alias nv=nvim'

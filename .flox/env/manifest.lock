@@ -22,6 +22,9 @@
         "pkg-path": "fish",
         "pkg-group": "shell"
       },
+      "fnm": {
+        "pkg-path": "fnm"
+      },
       "fzf": {
         "pkg-path": "fzf"
       },
@@ -1006,6 +1009,180 @@
       "priority": 5
     },
     {
+      "attr_path": "tuicr",
+      "broken": false,
+      "derivation": "/nix/store/vhlncimb1imshk9fsq22ylvi45r81v6v-tuicr-0.19.1.drv",
+      "description": "Review AI-generated diffs like a GitHub pull request, right from your terminal",
+      "install_id": "tuicr",
+      "license": "MIT",
+      "locked_url": "https://github.com/flox/nixpkgs?rev=643809054d65fdd466a63e3155b8c498cb483c04",
+      "name": "tuicr-0.19.1",
+      "pname": "tuicr",
+      "rev": "643809054d65fdd466a63e3155b8c498cb483c04",
+      "rev_count": 1046609,
+      "rev_date": "2026-08-02T17:49:26Z",
+      "scrape_date": "2026-08-04T05:01:07.187126Z",
+      "stabilities": [
+        "unstable"
+      ],
+      "unfree": false,
+      "version": "0.19.1",
+      "outputs_to_install": [
+        "out"
+      ],
+      "outputs": {
+        "out": "/nix/store/i4z2mxgizdazb9bx1yqx48s9d7r0cr08-tuicr-0.19.1"
+      },
+      "system": "aarch64-darwin",
+      "group": "tuicr",
+      "priority": 5
+    },
+    {
+      "attr_path": "tuicr",
+      "broken": false,
+      "derivation": "/nix/store/jbypzxk4z2lqh5vn6zhimy0h3xj7d0xf-tuicr-0.19.1.drv",
+      "description": "Review AI-generated diffs like a GitHub pull request, right from your terminal",
+      "install_id": "tuicr",
+      "license": "MIT",
+      "locked_url": "https://github.com/flox/nixpkgs?rev=643809054d65fdd466a63e3155b8c498cb483c04",
+      "name": "tuicr-0.19.1",
+      "pname": "tuicr",
+      "rev": "643809054d65fdd466a63e3155b8c498cb483c04",
+      "rev_count": 1046609,
+      "rev_date": "2026-08-02T17:49:26Z",
+      "scrape_date": "2026-08-04T05:31:13.009554Z",
+      "stabilities": [
+        "unstable"
+      ],
+      "unfree": false,
+      "version": "0.19.1",
+      "outputs_to_install": [
+        "out"
+      ],
+      "outputs": {
+        "out": "/nix/store/dlhgb9cpx42hw85hc2qnx8rvy74baira-tuicr-0.19.1"
+      },
+      "system": "aarch64-linux",
+      "group": "tuicr",
+      "priority": 5
+    },
+    {
+      "attr_path": "tuicr",
+      "broken": false,
+      "derivation": "/nix/store/dfy7srw3ivqssrnp1qdlc48yk68iljkr-tuicr-0.19.1.drv",
+      "description": "Review AI-generated diffs like a GitHub pull request, right from your terminal",
+      "install_id": "tuicr",
+      "license": "MIT",
+      "locked_url": "https://github.com/flox/nixpkgs?rev=643809054d65fdd466a63e3155b8c498cb483c04",
+      "name": "tuicr-0.19.1",
+      "pname": "tuicr",
+      "rev": "643809054d65fdd466a63e3155b8c498cb483c04",
+      "rev_count": 1046609,
+      "rev_date": "2026-08-02T17:49:26Z",
+      "scrape_date": "2026-08-04T06:04:23.036068Z",
+      "stabilities": [
+        "unstable"
+      ],
+      "unfree": false,
+      "version": "0.19.1",
+      "outputs_to_install": [
+        "out"
+      ],
+      "outputs": {
+        "out": "/nix/store/xywv9f2d7b6mhqcxvqihlzsha9pvicb9-tuicr-0.19.1"
+      },
+      "system": "x86_64-linux",
+      "group": "tuicr",
+      "priority": 5
+    },
+    {
+      "attr_path": "workmux",
+      "broken": false,
+      "derivation": "/nix/store/88jqychndafvml7p6ixksq9y5di2a4kk-workmux-0.1.290.drv",
+      "description": "Git worktrees + tmux windows for zero-friction parallel dev",
+      "install_id": "workmux",
+      "license": "MIT",
+      "locked_url": "file:///var/spool/publish-agent-stacks/work/tmp.quG7S8WTKe?rev=d928f24319524a1e72765f0d5708fe264743bbe3",
+      "name": "workmux-0.1.290",
+      "pname": "workmux",
+      "rev": "d928f24319524a1e72765f0d5708fe264743bbe3",
+      "rev_count": 1,
+      "rev_date": "2026-12-26T16:34:12Z",
+      "scrape_date": "2026-12-29T02:31:36.051058Z",
+      "stabilities": [
+        "unstable"
+      ],
+      "unfree": false,
+      "version": "0.1.290",
+      "outputs_to_install": [
+        "out"
+      ],
+      "outputs": {
+        "out": "/nix/store/v6fasmv8svr2kygnkp04k51vawv28y7j-workmux-0.1.290"
+      },
+      "system": "aarch64-darwin",
+      "group": "workmux",
+      "priority": 5
+    },
+    {
+      "attr_path": "workmux",
+      "broken": false,
+      "derivation": "/nix/store/9j88n5pplkshfvwbxxaq0qpbs7z2g8ws-workmux-0.1.290.drv",
+      "description": "Git worktrees + tmux windows for zero-friction parallel dev",
+      "install_id": "workmux",
+      "license": "MIT",
+      "locked_url": "file:///var/spool/publish-agent-stacks/work/tmp.WbrBxidcdw?rev=3ec847ce1803115ae89726e83392f4068829d972",
+      "name": "workmux-0.1.290",
+      "pname": "workmux",
+      "rev": "3ec847ce1803115ae89726e83392f4068829d972",
+      "rev_count": 1,
+      "rev_date": "2026-12-27T13:14:31Z",
+      "scrape_date": "2026-12-29T02:31:36.051358Z",
+      "stabilities": [
+        "unstable"
+      ],
+      "unfree": false,
+      "version": "0.1.290",
+      "outputs_to_install": [
+        "out"
+      ],
+      "outputs": {
+        "out": "/nix/store/p90743ajgd9wh37r2yh5vi2fd2888nzd-workmux-0.1.290"
+      },
+      "system": "aarch64-linux",
+      "group": "workmux",
+      "priority": 5
+    },
+    {
+      "attr_path": "workmux",
+      "broken": false,
+      "derivation": "/nix/store/az6j4szvnq5n24lrw2q9q2c8mwh5w602-workmux-0.1.290.drv",
+      "description": "Git worktrees + tmux windows for zero-friction parallel dev",
+      "install_id": "workmux",
+      "license": "MIT",
+      "locked_url": "file:///var/spool/publish-agent-stacks/work/tmp.gZS0wVLdfu?rev=b5309dde1cb1a8529e13e05e6e6d3e946a08b1e9",
+      "name": "workmux-0.1.290",
+      "pname": "workmux",
+      "rev": "b5309dde1cb1a8529e13e05e6e6d3e946a08b1e9",
+      "rev_count": 1,
+      "rev_date": "2026-12-27T06:13:18Z",
+      "scrape_date": "2026-12-29T02:31:36.051361Z",
+      "stabilities": [
+        "unstable"
+      ],
+      "unfree": false,
+      "version": "0.1.290",
+      "outputs_to_install": [
+        "out"
+      ],
+      "outputs": {
+        "out": "/nix/store/s3zmi49rralrb2a685ixpgaidcrcbymx-workmux-0.1.290"
+      },
+      "system": "x86_64-linux",
+      "group": "workmux",
+      "priority": 5
+    },
+    {
       "attr_path": "awscli2",
       "broken": false,
       "derivation": "/nix/store/ygl12qhxz4v6h2hn7irfjy3f9p7mgvz3-awscli2-2.36.31.drv",
@@ -1323,6 +1500,93 @@
         "lib": "/nix/store/16k6l79aqwqsghx2ffybvrk60cmbckma-ffmpeg-9.0.2-lib",
         "man": "/nix/store/53ksg6i5ip9li5cz5bf60k313fvn8r6h-ffmpeg-9.0.2-man",
         "out": "/nix/store/dfcr56f8wk2zb9mzkpb18916rcw59ssb-ffmpeg-9.0.2"
+      },
+      "system": "x86_64-linux",
+      "group": "toplevel",
+      "priority": 5
+    },
+    {
+      "attr_path": "fnm",
+      "broken": false,
+      "derivation": "/nix/store/5bkgczl5fnslgdrrxdi7ybllw8mqibk9-fnm-1.39.0.drv",
+      "description": "Fast and simple Node.js version manager",
+      "install_id": "fnm",
+      "license": "GPL-3.0-only",
+      "locked_url": "https://github.com/flox/nixpkgs?rev=f9a75f41be3a74eab55d3a7679d34ad6cc0da977",
+      "name": "fnm-1.39.0",
+      "pname": "fnm",
+      "rev": "f9a75f41be3a74eab55d3a7679d34ad6cc0da977",
+      "rev_count": 1108983,
+      "rev_date": "2026-11-05T10:58:29Z",
+      "scrape_date": "2026-11-08T05:45:38.085105Z",
+      "stabilities": [
+        "unstable"
+      ],
+      "unfree": false,
+      "version": "1.39.0",
+      "outputs_to_install": [
+        "out"
+      ],
+      "outputs": {
+        "out": "/nix/store/6m26f0ad66dq0y5wbfj303awklpc8799-fnm-1.39.0"
+      },
+      "system": "aarch64-darwin",
+      "group": "toplevel",
+      "priority": 5
+    },
+    {
+      "attr_path": "fnm",
+      "broken": false,
+      "derivation": "/nix/store/fsg33vl2pqrm6421nn0cpfyppg80biyj-fnm-1.39.0.drv",
+      "description": "Fast and simple Node.js version manager",
+      "install_id": "fnm",
+      "license": "GPL-3.0-only",
+      "locked_url": "https://github.com/flox/nixpkgs?rev=f9a75f41be3a74eab55d3a7679d34ad6cc0da977",
+      "name": "fnm-1.39.0",
+      "pname": "fnm",
+      "rev": "f9a75f41be3a74eab55d3a7679d34ad6cc0da977",
+      "rev_count": 1108983,
+      "rev_date": "2026-11-05T10:58:29Z",
+      "scrape_date": "2026-11-08T06:10:02.684436Z",
+      "stabilities": [
+        "unstable"
+      ],
+      "unfree": false,
+      "version": "1.39.0",
+      "outputs_to_install": [
+        "out"
+      ],
+      "outputs": {
+        "out": "/nix/store/ks848zmak8whadqgji2d3bbzpm3p3ckd-fnm-1.39.0"
+      },
+      "system": "aarch64-linux",
+      "group": "toplevel",
+      "priority": 5
+    },
+    {
+      "attr_path": "fnm",
+      "broken": false,
+      "derivation": "/nix/store/zmbypb2yhad276c57x7sf7ajx85sh919-fnm-1.39.0.drv",
+      "description": "Fast and simple Node.js version manager",
+      "install_id": "fnm",
+      "license": "GPL-3.0-only",
+      "locked_url": "https://github.com/flox/nixpkgs?rev=f9a75f41be3a74eab55d3a7679d34ad6cc0da977",
+      "name": "fnm-1.39.0",
+      "pname": "fnm",
+      "rev": "f9a75f41be3a74eab55d3a7679d34ad6cc0da977",
+      "rev_count": 1108983,
+      "rev_date": "2026-11-05T10:58:29Z",
+      "scrape_date": "2026-11-08T06:37:45.324066Z",
+      "stabilities": [
+        "unstable"
+      ],
+      "unfree": false,
+      "version": "1.39.0",
+      "outputs_to_install": [
+        "out"
+      ],
+      "outputs": {
+        "out": "/nix/store/zr5jc2l1hf85l6g859ckf56w21rss1jn-fnm-1.39.0"
       },
       "system": "x86_64-linux",
       "group": "toplevel",
@@ -1727,6 +1991,7 @@
       "unfree": false,
       "version": "2.56.0",
       "outputs_to_install": [
+        "out",
         "out",
         "out",
         "out",
@@ -2869,180 +3134,6 @@
       },
       "system": "x86_64-linux",
       "group": "toplevel",
-      "priority": 5
-    },
-    {
-      "attr_path": "tuicr",
-      "broken": false,
-      "derivation": "/nix/store/vhlncimb1imshk9fsq22ylvi45r81v6v-tuicr-0.19.1.drv",
-      "description": "Review AI-generated diffs like a GitHub pull request, right from your terminal",
-      "install_id": "tuicr",
-      "license": "MIT",
-      "locked_url": "https://github.com/flox/nixpkgs?rev=643809054d65fdd466a63e3155b8c498cb483c04",
-      "name": "tuicr-0.19.1",
-      "pname": "tuicr",
-      "rev": "643809054d65fdd466a63e3155b8c498cb483c04",
-      "rev_count": 1046609,
-      "rev_date": "2026-08-02T17:49:26Z",
-      "scrape_date": "2026-08-04T05:01:07.187126Z",
-      "stabilities": [
-        "unstable"
-      ],
-      "unfree": false,
-      "version": "0.19.1",
-      "outputs_to_install": [
-        "out"
-      ],
-      "outputs": {
-        "out": "/nix/store/i4z2mxgizdazb9bx1yqx48s9d7r0cr08-tuicr-0.19.1"
-      },
-      "system": "aarch64-darwin",
-      "group": "tuicr",
-      "priority": 5
-    },
-    {
-      "attr_path": "tuicr",
-      "broken": false,
-      "derivation": "/nix/store/jbypzxk4z2lqh5vn6zhimy0h3xj7d0xf-tuicr-0.19.1.drv",
-      "description": "Review AI-generated diffs like a GitHub pull request, right from your terminal",
-      "install_id": "tuicr",
-      "license": "MIT",
-      "locked_url": "https://github.com/flox/nixpkgs?rev=643809054d65fdd466a63e3155b8c498cb483c04",
-      "name": "tuicr-0.19.1",
-      "pname": "tuicr",
-      "rev": "643809054d65fdd466a63e3155b8c498cb483c04",
-      "rev_count": 1046609,
-      "rev_date": "2026-08-02T17:49:26Z",
-      "scrape_date": "2026-08-04T05:31:13.009554Z",
-      "stabilities": [
-        "unstable"
-      ],
-      "unfree": false,
-      "version": "0.19.1",
-      "outputs_to_install": [
-        "out"
-      ],
-      "outputs": {
-        "out": "/nix/store/dlhgb9cpx42hw85hc2qnx8rvy74baira-tuicr-0.19.1"
-      },
-      "system": "aarch64-linux",
-      "group": "tuicr",
-      "priority": 5
-    },
-    {
-      "attr_path": "tuicr",
-      "broken": false,
-      "derivation": "/nix/store/dfy7srw3ivqssrnp1qdlc48yk68iljkr-tuicr-0.19.1.drv",
-      "description": "Review AI-generated diffs like a GitHub pull request, right from your terminal",
-      "install_id": "tuicr",
-      "license": "MIT",
-      "locked_url": "https://github.com/flox/nixpkgs?rev=643809054d65fdd466a63e3155b8c498cb483c04",
-      "name": "tuicr-0.19.1",
-      "pname": "tuicr",
-      "rev": "643809054d65fdd466a63e3155b8c498cb483c04",
-      "rev_count": 1046609,
-      "rev_date": "2026-08-02T17:49:26Z",
-      "scrape_date": "2026-08-04T06:04:23.036068Z",
-      "stabilities": [
-        "unstable"
-      ],
-      "unfree": false,
-      "version": "0.19.1",
-      "outputs_to_install": [
-        "out"
-      ],
-      "outputs": {
-        "out": "/nix/store/xywv9f2d7b6mhqcxvqihlzsha9pvicb9-tuicr-0.19.1"
-      },
-      "system": "x86_64-linux",
-      "group": "tuicr",
-      "priority": 5
-    },
-    {
-      "attr_path": "workmux",
-      "broken": false,
-      "derivation": "/nix/store/88jqychndafvml7p6ixksq9y5di2a4kk-workmux-0.1.290.drv",
-      "description": "Git worktrees + tmux windows for zero-friction parallel dev",
-      "install_id": "workmux",
-      "license": "MIT",
-      "locked_url": "file:///var/spool/publish-agent-stacks/work/tmp.quG7S8WTKe?rev=d928f24319524a1e72765f0d5708fe264743bbe3",
-      "name": "workmux-0.1.290",
-      "pname": "workmux",
-      "rev": "d928f24319524a1e72765f0d5708fe264743bbe3",
-      "rev_count": 1,
-      "rev_date": "2026-12-26T16:34:12Z",
-      "scrape_date": "2026-12-29T02:31:36.051058Z",
-      "stabilities": [
-        "unstable"
-      ],
-      "unfree": false,
-      "version": "0.1.290",
-      "outputs_to_install": [
-        "out"
-      ],
-      "outputs": {
-        "out": "/nix/store/v6fasmv8svr2kygnkp04k51vawv28y7j-workmux-0.1.290"
-      },
-      "system": "aarch64-darwin",
-      "group": "workmux",
-      "priority": 5
-    },
-    {
-      "attr_path": "workmux",
-      "broken": false,
-      "derivation": "/nix/store/9j88n5pplkshfvwbxxaq0qpbs7z2g8ws-workmux-0.1.290.drv",
-      "description": "Git worktrees + tmux windows for zero-friction parallel dev",
-      "install_id": "workmux",
-      "license": "MIT",
-      "locked_url": "file:///var/spool/publish-agent-stacks/work/tmp.WbrBxidcdw?rev=3ec847ce1803115ae89726e83392f4068829d972",
-      "name": "workmux-0.1.290",
-      "pname": "workmux",
-      "rev": "3ec847ce1803115ae89726e83392f4068829d972",
-      "rev_count": 1,
-      "rev_date": "2026-12-27T13:14:31Z",
-      "scrape_date": "2026-12-29T02:31:36.051358Z",
-      "stabilities": [
-        "unstable"
-      ],
-      "unfree": false,
-      "version": "0.1.290",
-      "outputs_to_install": [
-        "out"
-      ],
-      "outputs": {
-        "out": "/nix/store/p90743ajgd9wh37r2yh5vi2fd2888nzd-workmux-0.1.290"
-      },
-      "system": "aarch64-linux",
-      "group": "workmux",
-      "priority": 5
-    },
-    {
-      "attr_path": "workmux",
-      "broken": false,
-      "derivation": "/nix/store/az6j4szvnq5n24lrw2q9q2c8mwh5w602-workmux-0.1.290.drv",
-      "description": "Git worktrees + tmux windows for zero-friction parallel dev",
-      "install_id": "workmux",
-      "license": "MIT",
-      "locked_url": "file:///var/spool/publish-agent-stacks/work/tmp.gZS0wVLdfu?rev=b5309dde1cb1a8529e13e05e6e6d3e946a08b1e9",
-      "name": "workmux-0.1.290",
-      "pname": "workmux",
-      "rev": "b5309dde1cb1a8529e13e05e6e6d3e946a08b1e9",
-      "rev_count": 1,
-      "rev_date": "2026-12-27T06:13:18Z",
-      "scrape_date": "2026-12-29T02:31:36.051361Z",
-      "stabilities": [
-        "unstable"
-      ],
-      "unfree": false,
-      "version": "0.1.290",
-      "outputs_to_install": [
-        "out"
-      ],
-      "outputs": {
-        "out": "/nix/store/s3zmi49rralrb2a685ixpgaidcrcbymx-workmux-0.1.290"
-      },
-      "system": "x86_64-linux",
-      "group": "workmux",
       "priority": 5
     }
   ]
