@@ -36,19 +36,23 @@ if [ ! -f "$agent_file" ]; then
 fi
 
 # Extract the YAML frontmatter (between the leading --- lines).
-frontmatter=$(awk 'NR == 1 { if ($0 == "---") { in_fm = 1; next } else exit }
-  in_fm && $0 == "---" { exit }
-  in_fm { print }' "$agent_file")
+frontmatter=$(awk 'NR == 1 { if ($0 == "---") { in_fm = 1; next } else exit 2 }
+  in_fm && $0 == "---" { closed = 1; exit }
+  in_fm { print }
+  END { if (!in_fm || !closed) exit 2 }' "$agent_file") || {
+  echo "unterminated or missing frontmatter: $agent_file" >&2
+  exit 2
+}
 
 model=$(printf '%s\n' "$frontmatter" | sed -n 's/^model:[[:space:]]*//p' | head -n 1 | sed 's/[[:space:]]*$//')
 model=${model#\"}; model=${model%\"}; model=${model#\'}; model=${model%\'}
 
 tools=$(printf '%s\n' "$frontmatter" | sed -n 's/^tools:[[:space:]]*//p' | head -n 1 | sed 's/[[:space:]]*$//')
 if [ -z "$tools" ]; then
-  tools="read, grep, find, ls, bash"
+  tools="read, grep, find, ls"
 fi
 # Accept both "read, bash" and "[read, bash]" YAML forms.
-tools=$(printf '%s' "$tools" | tr -d '[]"' | sed 's/[[:space:]]*,[[:space:]]*/,/g')
+tools=$(printf '%s' "$tools" | tr -d "[]\"'" | sed 's/[[:space:]]*,[[:space:]]*/,/g')
 
 if [ -z "$model" ]; then
   echo "agent definition has no model: $agent_file" >&2
@@ -63,9 +67,13 @@ esac
 
 body_file=$(mktemp)
 trap 'rm -f "$body_file"' EXIT
-awk 'NR == 1 && $0 == "---" { in_fm = 1; next }
-  in_fm && $0 == "---" { in_fm = 0; body = 1; next }
+awk 'NR == 1 { in_fm = ($0 == "---"); next }
+  in_fm && $0 == "---" { body = 1; next }
   body { print }' "$agent_file" > "$body_file"
+if [ ! -s "$body_file" ]; then
+  echo "empty system prompt: $agent_file" >&2
+  exit 2
+fi
 
 # Drop the PI WEB/host session wiring so the nested pi runs standalone instead
 # of trying to attach to (or start) the live session daemon.
@@ -83,7 +91,7 @@ pi \
   --no-extensions \
   --no-skills \
   --no-context-files \
-  --approve \
+  --no-approve \
   --tools "$tools" \
   --model "$model" \
   --append-system-prompt "$body_file" \
