@@ -52,7 +52,7 @@ if [ -z "$tools" ]; then
   tools="read, grep, find, ls"
 fi
 # Accept both "read, bash" and "[read, bash]" YAML forms.
-tools=$(printf '%s' "$tools" | tr -d "[]\"'" | sed 's/[[:space:]]*,[[:space:]]*/,/g')
+tools=$(printf '%s' "$tools" | tr -d "[]\"'" | sed 's/[[:space:]]*,[[:space:]]*/,/g; s/^[[:space:]]*//; s/[[:space:]]*$//')
 
 if [ -z "$model" ]; then
   echo "agent definition has no model: $agent_file" >&2
