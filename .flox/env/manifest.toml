@@ -160,8 +160,12 @@ on-activate = '''
   _link workmux/pr-review-loop.yaml "$HOME/.config/workmux/pr-review-loop.yaml"
 
   # macOS only: karabiner
+  # deliberate: an existing karabiner.json is left untouched -- it holds
+  # per-machine keyboard settings and Karabiner rewrites it in place.
+  # Only a machine without one gets the repo copy linked.
   if [ "$(uname -s)" = "Darwin" ]; then
-    _link karabiner.json  "$HOME/.config/karabiner/karabiner.json"
+    [ -e "$HOME/.config/karabiner/karabiner.json" ] || \
+      _link karabiner.json  "$HOME/.config/karabiner/karabiner.json"
   fi
 
   unset -f _link
