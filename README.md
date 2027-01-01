@@ -28,6 +28,8 @@ flox activate -d ~/dotfiles
 ```
 Linux では `flox activate` 時に `hook.on-activate` が `~/.profile` に管理ブロックを書き込み、以後 `~/.profile` を読む対話ログインシェル（bash なら `~/.bash_profile` が無い場合）で自動的に `flox activate -d ~/dotfiles` して fish に入る（activate や fish の起動に失敗したらメッセージを出してログインシェルのまま）。macOS では自動 activate しないので、シェルごとに `flox activate -d ~/dotfiles` する。
 
+`workmux` は flox のカスタムカタログ（`agent-stacks/workmux`）から取得するため、初回の activate 前に `flox auth login` が必要（SSH 越しなら `flox auth login --wait`）。未ログインだと activate が失敗する。
+
 ## install fish
 ```sh
 # install fnm && node
