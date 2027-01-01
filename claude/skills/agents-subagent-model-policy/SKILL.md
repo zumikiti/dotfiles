@@ -18,6 +18,8 @@ description: opencode と piagentcode のサブエージェント（Agentツー�
   | レビュー（セキュリティ・判断系） | `reviewer-deepseek` | `openrouter/deepseek/deepseek-v4.1-flash-1214` |
   | コミット・短縮の起草 | `summarizer-pi` | `openrouter/tencent/hy4.1-flash` |
 
+- **無印 DeepSeek に注意**: `openrouter/deepseek/deepseek-v4.1-flash`（無印）は 2026-09-10 ビルドの別モデルで、`-1214` より単価が高い（$0.05/$0.24 vs $0.03/$0.19）。pi の agent 定義・CLI 指定とも必ず `openrouter/deepseek/deepseek-v4.1-flash-1214` を使い、説明文の「DeepSeek V4.1 Flash」からモデル ID を推測しない。
+
 > このスキルは opencode / piagentcode 向け。Claude Code 専用の `subagent-model-policy` とは別物（AGENTS.md の「Claude-Only Skillsはロード禁止」条項に従う）。表の構成を変える場合は両スキルを横並びで更新すること。
 
 ## 用途別ローカルモデル（oxlm / M4 Pro MLX, 48GB）
