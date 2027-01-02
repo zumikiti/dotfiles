@@ -9,13 +9,14 @@ description: opencode と piagentcode のサブエージェント（Agentツー�
 
 - **opencode**: `task` ツールに `model` パラメータは無い。用途に応じて `subagent_type` を選ぶ。実モデルは `opencode/agents/*.md`（配置先 `~/.config/opencode/agents/`）の frontmatter `model:` で固定。トップレベルの `model` / `small_model`（`opencode.json`）はデフォルト・軽量タスクに効く。
 - **pi agent code**: `subagent` ツールに `model` パラメータは無い。実モデルは `~/.pi/agent/agents/*.md` の frontmatter `model:` で決まり、`model:` を省いた定義は親セッションのモデル・thinking level を継承する。つまり「どの agent 定義を選ぶか」でモデルを決める（`model:` が現在の provider で使えるか確認する）。
-- **pi の agent 定義（役割 → 定義）**: 実装・修正 = `worker-pi`、レビュー（通常）= `reviewer-pi`、レビュー（セキュリティ・判断系）= `reviewer-deepseek`、コミット・短縮の起草 = `summarizer-pi`。`reviewer` / `planner` / `scout` / `worker` は `claude-*` 固定で、認証の無い provider を指すため起動に失敗する。その環境で使える定義を選ぶ。
+- **pi の agent 定義（役割 → 定義）**: 実装・修正 = `worker-pi`、レビュー（通常）= `reviewer-pi`、レビュー（セキュリティ・判断系）= `reviewer-deepseek`、レビュー（別系統・A/B、明示時のみ）= `reviewer-muse`、コミット・短縮の起草 = `summarizer-pi`。`reviewer` / `planner` / `scout` / `worker` は `claude-*` 固定で、認証の無い provider を指すため起動に失敗する。その環境で使える定義を選ぶ。
 
   | 役割 | agent | model |
   |---|---|---|
   | 実装・修正 | `worker-pi` | `openrouter/deepseek/deepseek-v4.1-flash-1214` |
   | レビュー（セキュリティ以外） | `reviewer-pi` | `openrouter/tencent/hy4.1-flash` |
   | レビュー（セキュリティ・判断系） | `reviewer-deepseek` | `openrouter/deepseek/deepseek-v4.1-flash-1214` |
+  | レビュー（別系統・A/B、明示時のみ） | `reviewer-muse` | `openrouter/meta/muse-ember-1.1` |
   | コミット・短縮の起草 | `summarizer-pi` | `openrouter/tencent/hy4.1-flash` |
 
 - **無印 DeepSeek に注意**: `openrouter/deepseek/deepseek-v4.1-flash`（無印）は 2026-09-10 ビルドの別モデルで、`-1214` より単価が高い（$0.05/$0.24 vs $0.03/$0.19）。pi の agent 定義・CLI 指定とも必ず `openrouter/deepseek/deepseek-v4.1-flash-1214` を使い、説明文の「DeepSeek V4.1 Flash」からモデル ID を推測しない。

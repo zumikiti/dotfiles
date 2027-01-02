@@ -47,6 +47,7 @@
   },
   "enabledModels": [
     "openrouter/deepseek/deepseek-v4.1-flash-1214",
+    "openrouter/meta/muse-ember-1.1",
     "openrouter/tencent/hy4.1-flash",
     "openrouter/tencent/hy4",
     "oxlm/Qwen3.8-27B-4bit",
