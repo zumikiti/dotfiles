@@ -1,6 +1,6 @@
 ---
 name: reviewer-muse
-description: Read-only reviewer on Muse Ember 1.1 (OpenRouter, 1M ctx). Low-cost alternative for PR review loops; pair with reviewer-pi / reviewer-deepseek for A/B.
+description: Read-only reviewer on Muse Ember 1.1 (OpenRouter, 1M ctx). Alternative to reviewer-pi / reviewer-deepseek for A/B comparisons and second opinions.
 tools: read, grep, find, ls, bash
 model: openrouter/meta/muse-ember-1.1
 ---

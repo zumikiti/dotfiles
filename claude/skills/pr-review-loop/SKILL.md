@@ -35,7 +35,7 @@ allowed-tools:
 | 項目 | Claude Code | pi agent code |
 |---|---|---|
 | 起動 | `/pr-review-loop <PR番号>` | `/skill:pr-review-loop <PR番号>`（引数は後ろに続けたテキスト。`$ARGUMENTS` の置換は無い） |
-| サブエージェント | `Agent` を 1 メッセージに複数並べる | `subagent` の `tasks: [...]` で並列起動（`agent` 名は `~/.pi/agent/agents/` の定義。通常は `reviewer-pi`（hy4.1 flash）、セキュリティ・判断系は `reviewer-deepseek` の 2 区分） |
+| サブエージェント | `Agent` を 1 メッセージに複数並べる | `subagent` の `tasks: [...]` で並列起動（`agent` 名は `~/.pi/agent/agents/` の定義。通常は `reviewer-pi`（hy4.1 flash）、セキュリティ・判断系は `reviewer-deepseek` の 2 区分。別系統の A/B を明示指定されたときのみ `reviewer-muse`） |
 | モデル方針 | `subagent-model-policy` に従い `model` を明示 | `agents-subagent-model-policy` に従い `agent` 名で選ぶ。`subagent` に model 引数は無く、`model:` 未指定の定義は親セッションを継承する。`~/.pi/agent/agents/*.md` が `claude-*` 固定のままだと起動できぬので、その環境で使える provider の定義を選ぶ |
 | サブエージェントが起動できないとき | —（通常は起きない） | `subagent` が `SessiondStateOwnershipConflictError` で失敗したら、手書きの `pi --model` に逃げず `~/.claude/skills/pr-review-loop/scripts/pi-agent-review.sh <agent> <prompt-file>` を使う。agent 定義の frontmatter から model/tools を読み、`PI_WEB_*` とセッション環境変数を落として起動する |
 | CI 監視 | `Monitor`（30 秒間隔・最大 45 分） | `gh pr checks` を `sleep 30` で回す bash ループ（間隔・上限・`bucket` 判定は 6. と同じ。7. の終了見届けも同じループ） |
@@ -66,7 +66,7 @@ pi で `subagent` が `SessiondStateOwnershipConflictError` で失敗したと�
 2. PR 本文の「やった事 / やらない事 / スコープ外」を読み、**この PR で直してよい範囲**を把握する。スコープ外の指摘はコード修正せず、PR 本文への追記候補として別に積む
 3. 差分の性質からレビュー観点を決める。`pr-review` の6項目を機械的に全部立てるのではなく、差分に効く観点を 2〜4 本に束ねる（インフラ・CI を含む差分のときだけ、6項目に無い「運用の整合性」を足す）
    - アプリコード中心: コード品質+過剰設計 / セキュリティ / メンテナンス性+型安全性
-   - pi ではセキュリティ観点と「運用の整合性」だけ `reviewer-deepseek`（DeepSeek V4.1 Flash）に固定する。実測（同じ差分の 3 モデル比較）で指摘の的中率が最も高く、単価も最安のため。他の観点は `reviewer-pi`（hy4.1 flash）に振る
+   - pi ではセキュリティ観点と「運用の整合性」だけ `reviewer-deepseek`（DeepSeek V4.1 Flash）に固定する。実測（同じ差分の 3 モデル比較）で指摘の的中率が最も高く、単価も最安のため。他の観点は `reviewer-pi`（hy4.1 flash）に振る。A/B 目的で明示指定されたときだけ `reviewer-muse`（Muse Ember 1.1）を使ってよい
    - インフラ・CI 中心（workflow, task definition, Dockerfile 等）: **デプロイ運用の整合性・障害リスク** / セキュリティ / コード品質+重複
    - 両方にまたがる差分: インフラ・CI 中心の3本を使い、コード品質+重複の担当にアプリ側の型安全性・メンテナンス性も持たせる（観点は最大4本まで）
    - 「運用の整合性」観点は、共有リソースの奪い合い・適用順序の依存・「緑なのに壊れる」経路を具体的に洗わせる。この観点は判断を伴うので上位モデルに倒す（Claude Code は opus、pi は `reviewer-deepseek`。pi の `reviewer` / `planner` / `scout` / `worker` は `claude-*` 固定で起動できない）
